@@ -1,5 +1,4 @@
 extends CharacterBody2D
-var WeaponPickable = preload("uid://dey3lcgrubpbf")
 @onready var area_2d: Area2D = $Area2D
 const KNIFE = preload("uid://bfj51yrnfqs1o")
 const GUN = preload("uid://euq33tito8a7")
@@ -56,8 +55,7 @@ func _physics_process(delta: float) -> void:
 			animated_sprite_2d.play("attack_pipe")
 		elif inv.slots[0].item == BOW:
 			animated_sprite_2d.play("attack_bow")
-			weapon = WeaponPickable
-			weapon.attack()
+			inv.slots[0].item.attack(self)
 			print("j'ai attaqué")
 		else:
 			animated_sprite_2d.play("attack_1")

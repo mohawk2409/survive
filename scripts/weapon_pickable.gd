@@ -19,5 +19,5 @@ func _on_interactable_area_body_entered(body: Node2D) -> void:
 			
 	queue_free()
 
-func attack():
-	print("j'attaque avec l'arc")
+func attack(player: CharacterBody2D) -> void:
+	print("I attack with ", name)
