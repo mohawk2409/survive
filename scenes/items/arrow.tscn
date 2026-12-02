@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cqfgwvkrkuqjc"]
+
+[ext_resource type="Script" uid="uid://codd8bwy1y1l2" path="res://scripts/pickable_item.gd" id="1_gbu1x"]
+[ext_resource type="Resource" uid="uid://b6b7c3mpysrfp" path="res://inventory/arrow.tres" id="2_qaneb"]
+[ext_resource type="Texture2D" uid="uid://bdvt0mnxki3wd" path="res://assets/sprites/Gangsters_2/arrow_projectile.png" id="3_cylu7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sxqdk"]
+radius = 7.071068
+
+[node name="arrow" type="Area2D" unique_id=739423097]
+collision_mask = 2
+script = ExtResource("1_gbu1x")
+item = ExtResource("2_qaneb")
+
+[node name="arrow" type="Sprite2D" parent="." unique_id=2118130201]
+position = Vector2(-1, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_cylu7")
+
+[node name="interactable_area" type="Area2D" parent="." unique_id=1823662628]
+position = Vector2(5.684342e-14, -0.9999999)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactable_area" unique_id=1591181840]
+position = Vector2(-1, 0.9999999)
+shape = SubResource("CircleShape2D_sxqdk")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=801250753]
+target_position = Vector2(-11, 0)
+
+[node name="RayCast2D2" type="RayCast2D" parent="." unique_id=230262992]
+target_position = Vector2(9, 0)
+
+[connection signal="body_entered" from="interactable_area" to="." method="_on_interactable_area_body_entered"]

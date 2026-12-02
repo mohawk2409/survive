@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://bfj51yrnfqs1o"]
+
+[ext_resource type="Script" uid="uid://c28dd7213dpph" path="res://inventory/weapon.gd" id="1_rjgik"]
+[ext_resource type="Texture2D" uid="uid://cs2kncebq3i8j" path="res://assets/sprites/items/knife_16x16.png" id="2_sjcac"]
+
+[resource]
+script = ExtResource("1_rjgik")
+damage = 3
+name = "knife"
+texture = ExtResource("2_sjcac")
+metadata/_custom_type_script = "uid://c28dd7213dpph"

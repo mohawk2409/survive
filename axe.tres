@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_axtrk")
+damage = 3
 name = "axe"
 texture = ExtResource("2_rfpg6")
 metadata/_custom_type_script = "uid://c28dd7213dpph"

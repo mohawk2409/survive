@@ -168,4 +168,3 @@ shape = SubResource("RectangleShape2D_a6vb0")
 
 [connection signal="body_entered" from="killingzone" to="." method="_on_killingzone_body_entered"]
 [connection signal="body_entered" from="killzone" to="." method="_on_killzone_body_entered"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

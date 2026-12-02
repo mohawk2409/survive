@@ -1,15 +1,20 @@
 extends CharacterBody2D
-
+var WeaponPickable = preload("uid://dey3lcgrubpbf")
 @onready var area_2d: Area2D = $Area2D
-
+const KNIFE = preload("uid://bfj51yrnfqs1o")
+const GUN = preload("uid://euq33tito8a7")
 const AttackingZone = preload("uid://gtxy6x64q3b")
-
+const PIPE = preload("uid://dsoqmpolunhj7")
+const BOW = preload("uid://cr0bn43p8iyku")
+var weapon = null
+#const knife = preload("res://inventory/knife.res")
 const SPEED = 300.0
 var JUMP_VELOCITY = -400.0
 var damage = 1
 @export var health: int = 3
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
 
+#Inventory 
 @export var inv: Inv
 var zero_gravity = false
 var is_attacking = false
@@ -43,7 +48,19 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("attack"):
 		is_attacking = true
-		animated_sprite_2d.play("attack_1")
+		if inv.slots[0].item == KNIFE:
+			animated_sprite_2d.play("attack_knife")
+		elif inv.slots[0].item == GUN:
+			animated_sprite_2d.play("attack_gun")
+		elif inv.slots[0].item == PIPE:
+			animated_sprite_2d.play("attack_pipe")
+		elif inv.slots[0].item == BOW:
+			animated_sprite_2d.play("attack_bow")
+			weapon = WeaponPickable
+			weapon.attack()
+			print("j'ai attaqué")
+		else:
+			animated_sprite_2d.play("attack_1")
 		collision_shape_2d.visible = true
 		for area in area_2d.get_overlapping_areas():
 			if area.is_in_group("enemy_hurtbox"):
@@ -51,8 +68,14 @@ func _physics_process(delta: float) -> void:
 				print("The enenmy takes damage")
 	if not is_attacking:
 		if is_on_floor():
-			if direction == 0:
-				animated_sprite_2d.play("Idle")
+			if direction == 0 and inv.slots[0].item == KNIFE: # Verify if 
+				animated_sprite_2d.play("Knife_Idle")
+			elif direction == 0 and inv.slots[0].item == GUN: # Verify if 
+				animated_sprite_2d.play("Gun_Idle")
+			elif direction == 0 and inv.slots[0].item == PIPE: # Verify if 
+				animated_sprite_2d.play("Pipe_Idle")
+			elif direction == 0 and inv.slots[0].item == BOW: # Verify if 
+				animated_sprite_2d.play("Bow_Idle")
 			elif direction == 0:
 				animated_sprite_2d.play("Idle")
 			else:

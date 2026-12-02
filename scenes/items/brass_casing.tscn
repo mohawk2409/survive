@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cqdylpr5g8eb3"]
+
+[ext_resource type="Script" uid="uid://codd8bwy1y1l2" path="res://scripts/pickable_item.gd" id="1_kfnub"]
+[ext_resource type="Resource" uid="uid://di4m05ri6kgw0" path="res://inventory/brasscasing.tres" id="2_kfnub"]
+[ext_resource type="Texture2D" uid="uid://oi5owdvx5q54" path="res://assets/sprites/brass_casing_16x16.png" id="3_iv4mg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sxqdk"]
+radius = 7.071068
+
+[node name="Area2D" type="Area2D" unique_id=739423097]
+collision_mask = 2
+script = ExtResource("1_kfnub")
+item = ExtResource("2_kfnub")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2118130201]
+texture = ExtResource("3_iv4mg")
+
+[node name="interactable_area" type="Area2D" parent="." unique_id=1823662628]
+position = Vector2(5.684342e-14, -0.9999999)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactable_area" unique_id=1591181840]
+position = Vector2(-1, 0.9999999)
+shape = SubResource("CircleShape2D_sxqdk")
+
+[connection signal="body_entered" from="interactable_area" to="." method="_on_interactable_area_body_entered"]

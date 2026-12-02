@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dpt2qp7jmjcsb"]
+
+[ext_resource type="Script" uid="uid://codd8bwy1y1l2" path="res://scripts/pickable_item.gd" id="1_1ablh"]
+[ext_resource type="Texture2D" uid="uid://dn8x60k4wgt5c" path="res://assets/sprites/baton_16x16.png" id="2_c88lf"]
+[ext_resource type="Resource" uid="uid://ukk6om2kwj2k" path="res://inventory/stick.tres" id="2_ftye0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c88lf"]
+radius = 6.0827627
+
+[node name="Area2D" type="Area2D" unique_id=843114907]
+script = ExtResource("1_1ablh")
+item = ExtResource("2_ftye0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1712163060]
+position = Vector2(5.684342e-14, -0.9999999)
+texture = ExtResource("2_c88lf")
+
+[node name="interactable_area" type="Area2D" parent="." unique_id=944452564]
+position = Vector2(5.684342e-14, -0.9999999)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactable_area" unique_id=1721940926]
+shape = SubResource("CircleShape2D_c88lf")
+
+[connection signal="body_entered" from="interactable_area" to="." method="_on_interactable_area_body_entered"]

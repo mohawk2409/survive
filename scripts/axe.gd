@@ -1,9 +1,9 @@
 extends Node2D
 
-
 @export var item: Weapon
 var player = null
 var index: int = 100
+
 func _ready():
 	player = get_tree().get_first_node_in_group("player")
 
@@ -15,7 +15,7 @@ func _on_body_entered(body: Node2D) -> void:
 	print("The axe index is ", index)
 	if item.name == "axe":
 		if index == 0:
-			player.set_damage(2)
+			player.set_damage(item.damage)
+			print("item damage : ", item.damage)
 			print("The new value of damage is ", player.damage)
-		
 	queue_free()

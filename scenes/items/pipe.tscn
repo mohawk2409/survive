@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bf30245ybc4js"]
+
+[ext_resource type="Script" uid="uid://dey3lcgrubpbf" path="res://scripts/weapon_pickable.gd" id="1_234el"]
+[ext_resource type="Resource" uid="uid://dsoqmpolunhj7" path="res://inventory/pipe.tres" id="2_3unii"]
+[ext_resource type="Texture2D" uid="uid://bs1biaovrke3o" path="res://assets/sprites/items/pipe_16x16.png" id="3_yfduh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sxqdk"]
+radius = 7.071068
+
+[node name="pipe" type="Area2D" unique_id=739423097]
+collision_mask = 2
+script = ExtResource("1_234el")
+item = ExtResource("2_3unii")
+
+[node name="pipe" type="Sprite2D" parent="." unique_id=2118130201]
+texture = ExtResource("3_yfduh")
+
+[node name="interactable_area" type="Area2D" parent="." unique_id=1823662628]
+position = Vector2(5.684342e-14, -0.9999999)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactable_area" unique_id=1591181840]
+position = Vector2(-1, 0.9999999)
+shape = SubResource("CircleShape2D_sxqdk")
+
+[connection signal="body_entered" from="interactable_area" to="." method="_on_interactable_area_body_entered"]

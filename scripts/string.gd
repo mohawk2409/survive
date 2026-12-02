@@ -14,10 +14,3 @@ func _on_body_entered(body: Node2D) -> void:
 	player.collect(item, false)
 	index = player.inv.index(item)
 	queue_free()
-"""	print("The axe index is ", index)
-	if item.name == "axe":
-		if index == 0:
-			player.set_damage(2)
-			print("The new value of damage is ", player.damage)
-		"""
-	

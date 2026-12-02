@@ -1,13 +1,17 @@
 extends Area2D
 
+var player = null
+
+func _ready() -> void:
+	player = get_tree().get_first_node_in_group("player")
+
 @onready var timer = $Timer
 func _on_body_entered(body: Node2D) -> void:
-	#print("You died")
 	#body.get_node("CollisionShape2D").queue_free()
-	#Engine.time_scale = 0.5
-	timer.start()
-
+	if body == player:
+		timer.start()
+	
 func _on_timer_timeout() -> void:
-	#Engine.time_scale = 1.0
 	print(get_tree())
-	get_tree().reload_current_scene()
+	if player.health == 0 or player.position.y > 150:
+		get_tree().reload_current_scene()

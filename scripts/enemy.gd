@@ -7,8 +7,8 @@ var direction = 1
 @onready var node_2d: Node2D = $"."
 const KILLZONE_OFFSET = Vector2(7,1)
 var health = 3
+var player = null
 
-var player: CharacterBody2D
 
 @onready var ray_cast_right: RayCast2D = $RayCastRight
 @onready var ray_cast_left: RayCast2D = $RayCastLeft
@@ -55,13 +55,13 @@ func take_damage(amount: int) -> void:
 	show_hitbox = not show_hitbox
 	queue_redraw()
 
-func _on_killzone_body_entered(_body: Node2D) -> void:
-	print("I'm dead")
-	print(player.health)
-	player.health -= 1
-	print(player.health)
-	if player.health == 0:
-		get_tree().call_deferred("reload_current_scene")
+func _on_killzone_body_entered(body: Node2D) -> void:
+	if body == player:
+		print(player.health, " here ?")
+		player.health -= 1
+		print(player.health)
+		if player.health == 0:
+			get_tree().call_deferred("reload_current_scene")
 
 @onready var hurtbox: CollisionShape2D = $Area2D/Hurtbox
 

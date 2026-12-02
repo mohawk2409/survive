@@ -1,7 +1,7 @@
 extends Control
 @onready var craft_slot_node: PackedScene = preload("res://scenes/crafting_slot.tscn")
 @onready var queue_slot_node: PackedScene = preload("res://scenes/queue_slot.tscn")
-@onready var inv_ui: Control = $"../../CanvasLayer/Control/inv_ui"
+@onready var inv_ui: Control = $"../../CanvasLayer/Control"
 @export var crafts: Array[Craft]:
 	set(value):
 		crafts = value
@@ -78,5 +78,6 @@ func finished_crafting(item : Craft, node : Panel):
 		return
  
 	inv_ui.add_item(item.product, item.product_amount)
+	print("maybe here ?")
 	node.queue_free()
 	print(item.name +" added.")

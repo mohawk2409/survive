@@ -2,6 +2,7 @@ extends Node2D
 
 const Scores = preload("uid://c0hxu03wlcdic")
 @onready var score: Control = $CanvasLayer/Control/Score
+@onready var collision_shape_2d_2: CollisionShape2D = $killzone/CollisionShape2D2
 
 @export var item: InvItem
 var player = null
