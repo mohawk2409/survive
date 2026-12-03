@@ -84,7 +84,6 @@ func remove_item(item : InvItem, amount : int = 1):
 				slot.amount = 0
 	inv.update.emit()
 
-
 func use_items_needed(items_needed : Dictionary):
 	for item in items_needed:
 		remove_item(item, items_needed[item])

@@ -5,6 +5,7 @@ const GUN = preload("uid://euq33tito8a7")
 const AttackingZone = preload("uid://gtxy6x64q3b")
 const PIPE = preload("uid://dsoqmpolunhj7")
 const BOW = preload("uid://cr0bn43p8iyku")
+const ARROW = preload("uid://b6b7c3mpysrfp")
 var weapon = null
 #const knife = preload("res://inventory/knife.res")
 const SPEED = 300.0
@@ -54,15 +55,20 @@ func _physics_process(delta: float) -> void:
 		elif inv.slots[0].item == PIPE:
 			animated_sprite_2d.play("attack_pipe")
 		elif inv.slots[0].item == BOW:
-			animated_sprite_2d.play("attack_bow")
-			inv.slots[0].item.attack(self)
-			print("j'ai attaqué")
+			for slot in inv.slots:
+				if(slot.item == ARROW):
+					animated_sprite_2d.play("attack_bow")
+					slot.item.attack(self, slot.amount)
+					inv_ui.
+			
 		else:
 			animated_sprite_2d.play("attack_1")
 		collision_shape_2d.visible = true
 		for area in area_2d.get_overlapping_areas():
 			if area.is_in_group("enemy_hurtbox"):
-				area.get_parent().take_damage(damage)
+				var item = inv.slots[0].item
+				var hit_damage = item.damage if item is Weapon else 1   # 1 = bare hands
+				area.get_parent().take_damage(hit_damage)
 				print("The enenmy takes damage")
 	if not is_attacking:
 		if is_on_floor():

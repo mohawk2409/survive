@@ -18,6 +18,6 @@ func _on_interactable_area_body_entered(body: Node2D) -> void:
 		print("The new value of damage is ", player.damage)
 			
 	queue_free()
-
+	
 func attack(player: CharacterBody2D) -> void:
-	print("I attack with ", name)
+	print("I attack ", name)

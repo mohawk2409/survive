@@ -759,8 +759,10 @@ z_index = 1
 position = Vector2(0, -28)
 scale = Vector2(0.43017575, 0.43017575)
 sprite_frames = SubResource("SpriteFrames_hsxpc")
-animation = &"Bow_Idle"
+animation = &"attack_bow"
 autoplay = "Idle"
+frame = 4
+frame_progress = 1.0
 flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=127650686]

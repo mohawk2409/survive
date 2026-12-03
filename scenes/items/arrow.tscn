@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cqfgwvkrkuqjc"]
 
-[ext_resource type="Script" uid="uid://codd8bwy1y1l2" path="res://scripts/pickable_item.gd" id="1_gbu1x"]
+[ext_resource type="Script" uid="uid://bgq2nm5reirkl" path="res://scripts/bowWeapon_pickable.gd" id="1_ghtj4"]
 [ext_resource type="Resource" uid="uid://b6b7c3mpysrfp" path="res://inventory/arrow.tres" id="2_qaneb"]
 [ext_resource type="Texture2D" uid="uid://bdvt0mnxki3wd" path="res://assets/sprites/Gangsters_2/arrow_projectile.png" id="3_cylu7"]
 
@@ -9,7 +9,7 @@ radius = 7.071068
 
 [node name="arrow" type="Area2D" unique_id=739423097]
 collision_mask = 2
-script = ExtResource("1_gbu1x")
+script = ExtResource("1_ghtj4")
 item = ExtResource("2_qaneb")
 
 [node name="arrow" type="Sprite2D" parent="." unique_id=2118130201]
