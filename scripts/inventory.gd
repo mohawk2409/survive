@@ -24,3 +24,23 @@ func index(item : InvItem):
 	for i in range(len(slots)):
 		if slots[i].item == item:
 			return i
+
+func remove_item(item : InvItem, amount : int = 1):
+	for slot in slots:
+		if amount <= 0:
+			break
+		if slot.item == item:
+			var taken: int = min(slot.amount, amount)
+			slot.amount -= taken
+			amount -= taken
+			if slot.amount <= 0:      # empty the slot completely
+				slot.item = null
+				slot.amount = 0
+	update.emit()
+
+func count_item(item: InvItem):
+	var total := 0
+	for s in slots:
+		if s.item == item:
+			total += s.amount
+	return total

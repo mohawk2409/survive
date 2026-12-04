@@ -31,4 +31,8 @@ target_position = Vector2(-11, 0)
 [node name="RayCast2D2" type="RayCast2D" parent="." unique_id=230262992]
 target_position = Vector2(9, 0)
 
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1247471817]
+rect = Rect2(-10, -10, 19, 20)
+
 [connection signal="body_entered" from="interactable_area" to="." method="_on_interactable_area_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

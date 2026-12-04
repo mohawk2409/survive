@@ -58,8 +58,8 @@ func _physics_process(delta: float) -> void:
 			for slot in inv.slots:
 				if(slot.item == ARROW):
 					animated_sprite_2d.play("attack_bow")
-					slot.item.attack(self, slot.amount)
-					inv_ui.
+					slot.item.attack(self, slot.item, slot.amount)
+					#inv.update.connect(inv.update_slots)
 			
 		else:
 			animated_sprite_2d.play("attack_1")

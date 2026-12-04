@@ -71,33 +71,14 @@ func slot_gui_input(event: InputEvent, slot: InvUISlot):
 				update_slots()
 			dragged_index = -1
 
-func remove_item(item : InvItem, amount : int = 1):
-	for slot in inv.slots:
-		if amount <= 0:
-			break
-		if slot.item == item:
-			var taken: int = min(slot.amount, amount)
-			slot.amount -= taken
-			amount -= taken
-			if slot.amount <= 0:      # empty the slot completely
-				slot.item = null
-				slot.amount = 0
-	inv.update.emit()
-
 func use_items_needed(items_needed : Dictionary):
 	for item in items_needed:
-		remove_item(item, items_needed[item])
+		inv.remove_item(item, items_needed[item])
 
-func count_item(item: InvItem):
-	var total := 0
-	for s in inv.slots:
-		if s.item == item:
-			total += s.amount
-	return total
 
 func check_items_needed(items_needed : Dictionary):
 	for key in items_needed:
-		if count_item(key) < items_needed[key]:
+		if inv.count_item(key) < items_needed[key]:
 			return false
 	return true
 	
