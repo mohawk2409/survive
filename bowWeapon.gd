@@ -1,6 +1,6 @@
 class_name BowWeapon extends Weapon
 
-const ARROW_PROJECTILE = preload("res://scenes/items/arrow.tscn")
+const ARROW_PROJECTILE = preload("res://scenes/arrow_projectile.tscn")
 
 @export var arrow_item: InvItem
 

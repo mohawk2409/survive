@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ggucv4nw2oud"]
+
+[ext_resource type="Texture2D" uid="uid://bdvt0mnxki3wd" path="res://assets/sprites/Gangsters_2/arrow_projectile.png" id="1_sbn1r"]
+[ext_resource type="Script" uid="uid://b5gtmi7uywm1c" path="res://scenes/arrow_projectile.gd" id="1_wlwin"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a6vb0"]
+size = Vector2(39, 6)
+
+[node name="Arrow_projectile" type="Area2D" unique_id=1992471013]
+collision_layer = 0
+script = ExtResource("1_wlwin")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=671208169]
+texture = ExtResource("1_sbn1r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1418850832]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_a6vb0")
