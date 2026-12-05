@@ -9,9 +9,8 @@ func _ready():
 
 func _on_interactable_area_body_entered(body: Node2D) -> void:
 	player = body
-	player.collect(item, true)
+	player.collect(item, false)
 	index = player.inv.index(item)
-	print("The axe index is ", index)
 	if index == 0:
 		player.set_damage(item.damage)
 		print("item damage : ", item.damage)

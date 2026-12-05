@@ -1,18 +1,22 @@
 [gd_scene format=3 uid="uid://ggucv4nw2oud"]
 
-[ext_resource type="Texture2D" uid="uid://bdvt0mnxki3wd" path="res://assets/sprites/Gangsters_2/arrow_projectile.png" id="1_sbn1r"]
 [ext_resource type="Script" uid="uid://b5gtmi7uywm1c" path="res://scenes/arrow_projectile.gd" id="1_wlwin"]
+[ext_resource type="Texture2D" uid="uid://c07g8038ngbgt" path="res://assets/sprites/AssetsSpritesheet.png" id="2_wlwin"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a6vb0"]
-size = Vector2(39, 6)
+size = Vector2(16.344257, 6)
 
 [node name="Arrow_projectile" type="Area2D" unique_id=1992471013]
 collision_layer = 0
 script = ExtResource("1_wlwin")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=671208169]
-texture = ExtResource("1_sbn1r")
+texture = ExtResource("2_wlwin")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1418850832]
-position = Vector2(0.5, 0)
+position = Vector2(0.024303973, 0.47483778)
+rotation = -0.81531763
 shape = SubResource("RectangleShape2D_a6vb0")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

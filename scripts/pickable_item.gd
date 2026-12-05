@@ -7,8 +7,6 @@ func _ready():
 	player = get_tree().get_first_node_in_group("player")
 
 func _on_interactable_area_body_entered(body: Node2D) -> void:
-	if item.name == "bow":
-		print("J'ai récupéré un arc")
 	if player.has_method("collect"):
 		print("i'm taking the stick")
 		player.collect(item, false)

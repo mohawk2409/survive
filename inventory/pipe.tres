@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://dsoqmpolunhj7"]
 
+[ext_resource type="Resource" uid="uid://v3pic8i080ot" path="res://inventory/player_inv.tres" id="1_7yvsc"]
 [ext_resource type="Script" uid="uid://c28dd7213dpph" path="res://inventory/weapon.gd" id="1_kdshj"]
 [ext_resource type="Texture2D" uid="uid://bs1biaovrke3o" path="res://assets/sprites/items/pipe_16x16.png" id="2_7yvsc"]
 
 [resource]
 script = ExtResource("1_kdshj")
+damage = 2
 name = "pipe"
 texture = ExtResource("2_7yvsc")
 metadata/_custom_type_script = "uid://c28dd7213dpph"

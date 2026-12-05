@@ -17,20 +17,9 @@ extends Control
 var selected_craft: Craft
 var selected_rect: Rect2
 var is_open = false
-"""
-func open():
-	crafting_system.visible = true
-	is_open = true
-
-func close():
-	print("?")
-	crafting_system.visible = false
-	is_open = false
-"""
 func _ready():
 	free_slots()
 	load_recipes()
-	#close()
 func _draw():
 	draw_rect(selected_rect, Color.WHITE, false, 1)
 
@@ -76,8 +65,9 @@ func queue_item(item : Craft):
 func finished_crafting(item : Craft, node : Panel):
 	if item == null:
 		return
- 
-	inv_ui.add_item(item.product, item.product_amount)
-	print("maybe here ?")
+	if item.product is Weapon:
+		inv_ui.add_item(item.product, item.product_amount, true)
+	else:
+		inv_ui.add_item(item.product, item.product_amount)
 	node.queue_free()
 	print(item.name +" added.")

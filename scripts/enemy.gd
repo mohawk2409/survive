@@ -46,8 +46,10 @@ func _on_killingzone_body_entered(body: Node2D) -> void:
 		game.handle_coins(3)
 """
 func take_damage(amount: int) -> void:
+	print("amount: ", amount)
 	health -= amount
 	queue_redraw()
+	print("health: ", health)
 	if health <= 0:
 		print("The enemy is dead")
 		queue_free()
@@ -74,22 +76,5 @@ func _draw():
 		return
 	modulate = Color(1,0,0)
 	timer.start(0.1)
-	#draw_set_transform_matrix(hurtbox.transform)
-	#hurtbox.shape.draw(get_canvas_item(), debug_color)
 func _on_timer_timeout() -> void:
 	modulate = Color(1,1,1)
-"""
-func _unhandled_input(event):
-	if event.is_action_pressed("attack"):
-		show_hitbox = not show_hitbox
-		queue_redraw()
-
-
-	
-func _process(_delta):
-	var held = Input.is_action_pressed("attack")
-	if held != show_hitbox:
-		show_hitbox = held
-		queue_redraw()
-	#get_tree().call_deferred("reload_current_scene")
-"""

@@ -13,10 +13,10 @@ func _on_interactable_area_body_entered(body: Node2D) -> void:
 	index = player.inv.index(item)
 	print("The axe index is ", index)
 	if index == 0:
-		player.set_damage(item.damage)
+		#player.set_damage(item.damage)
+		player.setww(true)
 		print("item damage : ", item.damage)
 		print("The new value of damage is ", player.damage)
-			
 	queue_free()
 	
 func attack(player: CharacterBody2D) -> void:

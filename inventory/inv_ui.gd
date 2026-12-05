@@ -6,6 +6,9 @@ class_name InventoryUI
 @onready var slots: Array = bottom_slots + inv_slots   # index 0–7 = bar, 8–19 = bag
 @onready var held_item: TextureRect = $HeldItem
 
+var was_weapon: bool = false
+var was_weapon_dmg = 0
+var is_weapon: bool = false
 var player = null
 
 var item_visual_tmp: Sprite2D = null
@@ -69,11 +72,25 @@ func slot_gui_input(event: InputEvent, slot: InvUISlot):
 				inv.slots[dragged_index] = inv.slots[target_index]
 				inv.slots[target_index] = tmp
 				update_slots()
+				update_damage(player)
 			dragged_index = -1
 
 func use_items_needed(items_needed : Dictionary):
 	for item in items_needed:
 		inv.remove_item(item, items_needed[item])
+
+func update_damage(player):
+	if was_weapon:
+		player.damage -= was_weapon_dmg
+		was_weapon = false
+	if player.inv.slots[0].item is Weapon or player.inv.slots[0].item is BowWeapon:
+		player.damage += player.inv.slots[0].item.damage
+		was_weapon_dmg = player.inv.slots[0].item.damage
+		was_weapon = true
+	#else:
+	#	player.damage -= was_weapon_dmg
+		
+	print("The new value of damage is ", player.damage)
 
 
 func check_items_needed(items_needed : Dictionary):
@@ -82,6 +99,10 @@ func check_items_needed(items_needed : Dictionary):
 			return false
 	return true
 	
-func add_item(item: InvItem, amount: int = 1) -> void:
+func add_item(item: InvItem, amount: int = 1, is_not_stackable = false) -> void:
 	for i in amount:
-		inv.insert(item)
+		inv.insert(item, is_not_stackable)
+
+func setww(value: bool) -> void:
+	was_weapon = true
+	update_damage(player)

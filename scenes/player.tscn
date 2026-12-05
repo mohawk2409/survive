@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://cycmyc21nslae" path="res://scenes/attacking_zone.tscn" id="10_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://im18ivyhlb13" path="res://assets/sprites/Gangsters_2/bow_attack.png" id="11_f1ej7"]
 [ext_resource type="Texture2D" uid="uid://d4gbj077lw45d" path="res://assets/sprites/Gangsters_2/pipe_attack.png" id="14_oprun"]
+[ext_resource type="Script" uid="uid://dgexfkrn0sel2" path="res://scripts/interaction.gd" id="18_fulsm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au8ao"]
 atlas = ExtResource("3_qfm1y")
@@ -748,6 +749,9 @@ size = Vector2(13, 31)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a6vb0"]
 size = Vector2(10, 31)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsxpc"]
+size = Vector2(27, 35)
+
 [node name="Player" type="CharacterBody2D" unique_id=438201605]
 z_index = 5
 collision_layer = 2
@@ -779,4 +783,15 @@ position = Vector2(-11, -16)
 shape = SubResource("RectangleShape2D_a6vb0")
 debug_color = Color(0.97509795, 0, 0.42542008, 0.41960785)
 
+[node name="interaction" type="Area2D" parent="." unique_id=667328754]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("18_fulsm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interaction" unique_id=337435761]
+position = Vector2(1, -16)
+shape = SubResource("RectangleShape2D_hsxpc")
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="interaction" to="interaction" method="_on_body_entered"]
+[connection signal="body_exited" from="interaction" to="interaction" method="_on_body_exited"]

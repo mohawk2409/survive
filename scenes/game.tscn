@@ -12,12 +12,14 @@
 [ext_resource type="PackedScene" uid="uid://by7we5eb5m8op" path="res://scenes/enemy.tscn" id="6_p57ef"]
 [ext_resource type="PackedScene" uid="uid://pv6brclxefg3" path="res://scenes/scores.tscn" id="9_0tnpc"]
 [ext_resource type="Script" uid="uid://b8l8l28vp16id" path="res://inventory/inv_ui.gd" id="9_5newe"]
+[ext_resource type="PackedScene" uid="uid://dpuufdfmb5n1t" path="res://scenes/chest.tscn" id="9_qnb83"]
 [ext_resource type="PackedScene" uid="uid://n61kjt0wc4vv" path="res://inventory/inv_ui.tscn" id="11_1kice"]
 [ext_resource type="PackedScene" uid="uid://cg1nb8x6av67s" path="res://scenes/forgery_shop.tscn" id="11_ir15t"]
 [ext_resource type="PackedScene" uid="uid://ddyhk8bmpuf04" path="res://scenes/house.tscn" id="11_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://5udngoict57y" path="res://scenes/items/string.tscn" id="13_37s47"]
 [ext_resource type="Script" uid="uid://c28dd7213dpph" path="res://inventory/weapon.gd" id="14_ssvqc"]
 [ext_resource type="Texture2D" uid="uid://dji4es8uslb4q" path="res://assets/sprites/stone-hatchet-16x16.png" id="15_264po"]
+[ext_resource type="PackedScene" uid="uid://bf30245ybc4js" path="res://scenes/items/pipe.tscn" id="16_sww3w"]
 [ext_resource type="Resource" uid="uid://v3pic8i080ot" path="res://inventory/player_inv.tres" id="17_bhx41"]
 [ext_resource type="PackedScene" uid="uid://cebpx1imfycsa" path="res://scenes/bottom_bar_ui.tscn" id="19_264po"]
 [ext_resource type="PackedScene" uid="uid://ck1pirfcjsox5" path="res://scenes/items/axe.tscn" id="19_bt5mj"]
@@ -335,9 +337,6 @@ position = Vector2(113, 20)
 [node name="Enemy3" parent="Enemies" unique_id=1051677265 instance=ExtResource("6_p57ef")]
 position = Vector2(657, -43)
 
-[node name="Enemy4" parent="Enemies" unique_id=1936413347 instance=ExtResource("6_p57ef")]
-position = Vector2(31, -44)
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=431231060]
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=522027452]
@@ -394,11 +393,18 @@ offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 
+[node name="StaticBody2D" parent="." unique_id=972958003 instance=ExtResource("9_qnb83")]
+position = Vector2(54, -39)
+scale = Vector2(2, 2)
+
 [node name="crafting_building" parent="." unique_id=977264550 instance=ExtResource("11_ir15t")]
 position = Vector2(-338, 21)
 
 [node name="Area2D2" parent="." unique_id=739423097 instance=ExtResource("13_37s47")]
 position = Vector2(-105, 55)
+
+[node name="pipe" parent="." unique_id=1240520262 instance=ExtResource("16_sww3w")]
+position = Vector2(23, 54)
 
 [node name="House" parent="." unique_id=1347396065 instance=ExtResource("11_kvpfn")]
 position = Vector2(-169, 3)
@@ -415,8 +421,22 @@ item = SubResource("Resource_rysoc")
 position = Vector2(-11, 55)
 
 [node name="arrow" parent="." unique_id=1794907075 instance=ExtResource("20_bhx41")]
+position = Vector2(-6, -24)
+
+[node name="arrow3" parent="." unique_id=187957076 instance=ExtResource("20_bhx41")]
+position = Vector2(-20, -13)
+
+[node name="arrow4" parent="." unique_id=688982549 instance=ExtResource("20_bhx41")]
+position = Vector2(-24, 8)
+
+[node name="arrow5" parent="." unique_id=1958005861 instance=ExtResource("20_bhx41")]
+position = Vector2(-38, -3)
+
+[node name="arrow6" parent="." unique_id=1157587488 instance=ExtResource("20_bhx41")]
+position = Vector2(-25, -19)
 
 [node name="arrow2" parent="." unique_id=964081235 instance=ExtResource("20_bhx41")]
+position = Vector2(-50, -7)
 
 [node name="Area2D" parent="." unique_id=843114907 instance=ExtResource("21_e1j6l")]
 position = Vector2(-36, 55)

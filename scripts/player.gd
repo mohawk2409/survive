@@ -18,6 +18,8 @@ var damage = 1
 @export var inv: Inv
 var zero_gravity = false
 var is_attacking = false
+@onready var inv_ui: Control = $"../CanvasLayer/Control"
+
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 func _enter_tree():
 	add_to_group("player")
@@ -55,20 +57,20 @@ func _physics_process(delta: float) -> void:
 		elif inv.slots[0].item == PIPE:
 			animated_sprite_2d.play("attack_pipe")
 		elif inv.slots[0].item == BOW:
-			for slot in inv.slots:
-				if(slot.item == ARROW):
-					animated_sprite_2d.play("attack_bow")
-					slot.item.attack(self, slot.item, slot.amount)
-					#inv.update.connect(inv.update_slots)
-			
+			if inv.count_item(ARROW) > 0:
+				animated_sprite_2d.play("attack_bow")
+				ARROW.attack(self, ARROW, inv.count_item(ARROW))
+			else:
+				print("No arrows")
+				is_attacking = false   # nothing played, so don't stay stuck
 		else:
 			animated_sprite_2d.play("attack_1")
 		collision_shape_2d.visible = true
 		for area in area_2d.get_overlapping_areas():
 			if area.is_in_group("enemy_hurtbox"):
 				var item = inv.slots[0].item
-				var hit_damage = item.damage if item is Weapon else 1   # 1 = bare hands
-				area.get_parent().take_damage(hit_damage)
+				print("damage : ", damage)
+				area.get_parent().take_damage(damage)
 				print("The enenmy takes damage")
 	if not is_attacking:
 		if is_on_floor():
@@ -101,7 +103,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _on_animation_finished():
-	if animated_sprite_2d.animation == "attack_1":
+	if animated_sprite_2d.animation.begins_with("attack"):
 		is_attacking = false
 
 func collect(item, is_not_stackable = false):
@@ -110,13 +112,13 @@ func collect(item, is_not_stackable = false):
 func get_health():
 	return health
 
-
 func set_damage(value: int):
 	damage += value
-	#print("The new value of damage is ", damage)
+	print("The new value of damage is ", damage)
 
 
+func setww(value: bool) -> void:
+	inv_ui.setww(value)
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	print("debug")
 	if body.is_in_group("enemies"):
 		print("Enemy hit: ", body.name)
