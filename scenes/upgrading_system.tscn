@@ -3,19 +3,16 @@
 [ext_resource type="Script" uid="uid://rfsmxos3i8ap" path="res://upgrading_system.gd" id="1_gs6e5"]
 [ext_resource type="Script" uid="uid://bqatexrl8u6su" path="res://scripts/items_craft.gd" id="2_d5ke6"]
 [ext_resource type="Resource" uid="uid://sccehkaef2fr" path="res://craft_resources/health.tres" id="3_2kso6"]
-[ext_resource type="Resource" uid="uid://dmv2sdhnhreog" path="res://craft_resources/bow_craft.tres" id="4_ki3g3"]
 
 [node name="Upgrading system" type="Control" unique_id=1221013414 node_paths=PackedStringArray("craft_container", "queue")]
 layout_mode = 3
-anchor_right = 0.41300002
-anchor_bottom = 0.47500002
-offset_left = 1.0
-offset_right = 169.056
-offset_bottom = 87.049995
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gs6e5")
-crafts = Array[ExtResource("2_d5ke6")]([ExtResource("3_2kso6"), ExtResource("4_ki3g3")])
+crafts = Array[ExtResource("2_d5ke6")]([ExtResource("3_2kso6")])
 craft_container = NodePath("Panel/ScrollContainer/Crafts")
 queue = NodePath("Panel2/ScrollContainer/Queue")
 

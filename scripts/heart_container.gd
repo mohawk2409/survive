@@ -13,3 +13,10 @@ func updateHearts(currentHealth: int):
 		hearts[i].update(true)
 	for i in range(currentHealth, hearts.size()):
 		hearts[i].update(false)
+
+func upgradeHearts():
+	var heart = HeartGuiClass.instantiate()
+	var sprite = heart.get_children()
+	sprite.frame = 0
+	add_child(heart)
+	

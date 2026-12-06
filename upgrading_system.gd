@@ -1,6 +1,6 @@
 extends Control
-@onready var craft_slot_node: PackedScene = preload("res://scenes/crafting_slot.tscn")
-@onready var queue_slot_node: PackedScene = preload("res://scenes/queue_slot.tscn")
+const craft_slot_node: PackedScene = preload("res://scenes/crafting_slot.tscn")
+const queue_slot_node: PackedScene = preload("res://scenes/queue_slot.tscn")
 @onready var inv_ui: Control = $"../../CanvasLayer/Control"
 const HEART = preload("uid://o1cfludoxv82")
 const COIN = preload("uid://jyx12110wp6c")
@@ -15,11 +15,12 @@ const COIN = preload("uid://jyx12110wp6c")
 
 @export var craft_container : VBoxContainer
 @export var queue : VBoxContainer
-
+var player = null
 var selected_craft: Craft
 var selected_rect: Rect2
 var is_open = false
 func _ready():
+	player = get_tree().get_first_node_in_group("player")
 	free_slots()
 	load_recipes()
 func _draw():
@@ -58,7 +59,7 @@ func _on_button_pressed() -> void:
 				return
 			else:
 				print("i'm updating the coin value")
-				game.update_coins(amount)
+				game.update_coins(amount_needed)
 	
 	elif not inv_ui.check_items_needed(selected_craft.items_needed):
 		print("Not Enough Items")
@@ -82,6 +83,9 @@ func finished_crafting(item : Craft, node : Panel):
 		return
 	if item.product is Weapon:
 		inv_ui.add_item(item.product, item.product_amount, true)
+	elif item.product == HEART:
+		player.max_health += 1
+		game.upgradeHearts_g()
 	else:
 		inv_ui.add_item(item.product, item.product_amount)
 	node.queue_free()

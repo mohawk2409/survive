@@ -1,10 +1,8 @@
 [gd_scene format=3 uid="uid://ch8kdwdmgqpsb"]
 
-[ext_resource type="Script" uid="uid://dqo4dm16ak40b" path="res://scripts/forgery_shop.gd" id="1_stu8i"]
+[ext_resource type="Script" uid="uid://bpqid0osi8j6t" path="res://scripts/laboratory.gd" id="1_6mkvh"]
 [ext_resource type="Texture2D" uid="uid://d0sphrhg3sguv" path="res://assets/sprites/laboratoire_upgrade_128x88.png" id="2_6mkvh"]
 [ext_resource type="PackedScene" uid="uid://2ghk4g5iygtx" path="res://scenes/upgrading_system.tscn" id="3_6mkvh"]
-[ext_resource type="Script" uid="uid://bqatexrl8u6su" path="res://scripts/items_craft.gd" id="4_fie5y"]
-[ext_resource type="Resource" uid="uid://sccehkaef2fr" path="res://craft_resources/health.tres" id="5_0qmye"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a6vb0"]
 size = Vector2(129, 86)
@@ -12,7 +10,7 @@ size = Vector2(129, 86)
 [node name="laboratory" type="Area2D" unique_id=977264550]
 position = Vector2(4, -7)
 collision_mask = 2
-script = ExtResource("1_stu8i")
+script = ExtResource("1_6mkvh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=607647457]
 texture = ExtResource("2_6mkvh")
@@ -21,12 +19,14 @@ texture = ExtResource("2_6mkvh")
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_a6vb0")
 
-[node name="Upgrading system" parent="." unique_id=1221013414 instance=ExtResource("3_6mkvh")]
-offset_left = -150.0
-offset_top = -78.0
-offset_right = 134.0
-offset_bottom = 87.0
-crafts = Array[ExtResource("4_fie5y")]([ExtResource("5_0qmye"), null])
+[node name="UpgradingSystem" parent="." unique_id=1221013414 instance=ExtResource("3_6mkvh")]
+anchors_preset = -1
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -148.0
+offset_top = -89.0
+offset_right = 142.0
+offset_bottom = 51.0
 metadata/_edit_use_anchors_ = true
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

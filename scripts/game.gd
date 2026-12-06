@@ -23,3 +23,7 @@ func handle_coins(value):
 func update_coins(value):
 	count_coins -=value
 	score.handle_gain_coins(count_coins)
+
+func upgradeHearts_g():
+	hearts_container.upgradeHearts()
+	hearts_container.updateHearts(player.max_health+1)

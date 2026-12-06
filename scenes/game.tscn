@@ -423,7 +423,8 @@ position = Vector2(23, 54)
 position = Vector2(-169, 3)
 
 [node name="laboratory" parent="." unique_id=1761425831 instance=ExtResource("19_qouja")]
-position = Vector2(1076, -75)
+position = Vector2(1066, -67)
+scale = Vector2(0.8, 0.8)
 
 [node name="axe" parent="." unique_id=1302589373 instance=ExtResource("19_bt5mj")]
 position = Vector2(-74, 53)
@@ -487,7 +488,6 @@ position_smoothing_enabled = true
 script = ExtResource("6_dinhu")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1697656074]
-visible = false
 modulate = Color(1, 1, 1, 0)
 z_index = 1
 custom_minimum_size = Vector2(2000, 350)
