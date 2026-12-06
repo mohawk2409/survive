@@ -7,11 +7,7 @@ signal update
 var holding_item = null
 @export var slots: Array[InvSlot]
 
-	
-
 func insert(item : InvItem, is_not_stackable: bool = false):
-	if item.has_method("attack"):
-		print("t")
 	var itemslots = slots.filter(func(slot): return slot.item == item)
 	if !itemslots.is_empty() and !is_not_stackable:
 		itemslots[0].amount += 1

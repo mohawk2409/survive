@@ -2,6 +2,9 @@ extends Control
 @onready var craft_slot_node: PackedScene = preload("res://scenes/crafting_slot.tscn")
 @onready var queue_slot_node: PackedScene = preload("res://scenes/queue_slot.tscn")
 @onready var inv_ui: Control = $"../../CanvasLayer/Control"
+const HEART = preload("uid://o1cfludoxv82")
+const COIN = preload("uid://jyx12110wp6c")
+@onready var game: Node2D = $"../.."
 @export var crafts: Array[Craft]:
 	set(value):
 		crafts = value
@@ -39,15 +42,28 @@ func selection(item : Craft, node : Panel):
 	queue_redraw()
 	print(item.name)
 
-
 func _on_button_pressed() -> void:
 	if not selected_craft:
 		return
  
-	if not inv_ui.check_items_needed(selected_craft.items_needed):
+
+	if COIN in selected_craft.items_needed:
+		if selected_craft.items_needed[COIN] == null:
+			return
+		else:
+			var amount_needed = selected_craft.items_needed[COIN]
+			var amount = game.count_coins
+			if amount_needed > amount:
+				print("Not Enough Coins")
+				return
+			else:
+				print("i'm updating the coin value")
+				game.update_coins(amount)
+	
+	elif not inv_ui.check_items_needed(selected_craft.items_needed):
 		print("Not Enough Items")
 		return
- 
+
 	inv_ui.use_items_needed(selected_craft.items_needed)
  
 	queue_item(selected_craft)
@@ -66,6 +82,8 @@ func finished_crafting(item : Craft, node : Panel):
 		return
 	if item.product is Weapon:
 		inv_ui.add_item(item.product, item.product_amount, true)
+	elif item.product == HEART:
+		print("heart added !!")
 	else:
 		inv_ui.add_item(item.product, item.product_amount)
 	node.queue_free()

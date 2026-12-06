@@ -8,4 +8,3 @@ func damage_taken():
 
 func _on_timer_timeout() -> void:
 	modulate = Color(1,0,0,0)
-	print("this function is called")

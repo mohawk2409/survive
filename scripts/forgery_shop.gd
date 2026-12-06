@@ -18,6 +18,5 @@ func _on_body_entered(_body: Node2D) -> void:
 	entered_zone = true
 	print("je suis entré dans l'aire du shop")
 
-
 func _on_body_exited(_body: Node2D) -> void:
 	entered_zone = false

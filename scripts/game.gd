@@ -19,3 +19,7 @@ func _process(delta: float) -> void:
 func handle_coins(value):
 	count_coins +=value
 	score.handle_gain_coins(count_coins)
+
+func update_coins(value):
+	count_coins -=value
+	score.handle_gain_coins(count_coins)
