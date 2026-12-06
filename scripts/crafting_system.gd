@@ -5,7 +5,6 @@ extends Control
 @export var crafts: Array[Craft]:
 	set(value):
 		crafts = value
- 
 		if craft_container:
 			free_slots()
 			load_recipes()
@@ -71,3 +70,10 @@ func finished_crafting(item : Craft, node : Panel):
 		inv_ui.add_item(item.product, item.product_amount)
 	node.queue_free()
 	print(item.name +" added.")
+"""
+func open():
+	visible = true
+
+func close():
+	visible = false
+"""

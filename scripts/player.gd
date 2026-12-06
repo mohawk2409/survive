@@ -7,11 +7,13 @@ const PIPE = preload("uid://dsoqmpolunhj7")
 const BOW = preload("uid://cr0bn43p8iyku")
 const ARROW = preload("uid://b6b7c3mpysrfp")
 var weapon = null
+@onready var colorRect : ColorRect = $"../ColorRect"
 #const knife = preload("res://inventory/knife.res")
 const SPEED = 300.0
 var JUMP_VELOCITY = -400.0
 var damage = 1
-@export var health: int = 3
+var health: int = 3
+var max_health: int = 3
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
 
 #Inventory 
@@ -70,7 +72,7 @@ func _physics_process(delta: float) -> void:
 			if area.is_in_group("enemy_hurtbox"):
 				var item = inv.slots[0].item
 				print("damage : ", damage)
-				area.get_parent().take_damage(damage)
+				area.get_parent().enemy_take_damage(damage)
 				print("The enenmy takes damage")
 	if not is_attacking:
 		if is_on_floor():
@@ -122,3 +124,11 @@ func setww(value: bool) -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):
 		print("Enemy hit: ", body.name)
+
+func take_damage(value: int):
+	print(health, " here ?")
+	colorRect.damage_taken()
+	health -= 1
+	print(health)
+	if health == 0:
+		get_tree().call_deferred("reload_current_scene")

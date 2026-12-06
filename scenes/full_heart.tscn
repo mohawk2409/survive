@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dek6alprcg1ey"]
+
+[ext_resource type="Script" uid="uid://c7twiro7hkuxx" path="res://scripts/heart.gd" id="1_t0kxv"]
+[ext_resource type="Texture2D" uid="uid://cqc0d1moehjpb" path="res://assets/sprites/heart_spritesheet_16x16.png" id="1_ys3ga"]
+
+[node name="HeathGui" type="Panel" unique_id=1058220285]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(14, 13)
+offset_right = 14.0
+offset_bottom = 13.0
+script = ExtResource("1_t0kxv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=798554541]
+position = Vector2(-1, -1)
+texture = ExtResource("1_ys3ga")
+centered = false
+hframes = 5
+vframes = 2

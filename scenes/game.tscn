@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://cg1nb8x6av67s" path="res://scenes/forgery_shop.tscn" id="11_ir15t"]
 [ext_resource type="PackedScene" uid="uid://ddyhk8bmpuf04" path="res://scenes/house.tscn" id="11_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://5udngoict57y" path="res://scenes/items/string.tscn" id="13_37s47"]
+[ext_resource type="PackedScene" uid="uid://bb84dxq3uqk6v" path="res://scenes/heart_container.tscn" id="13_suyxu"]
 [ext_resource type="Script" uid="uid://c28dd7213dpph" path="res://inventory/weapon.gd" id="14_ssvqc"]
 [ext_resource type="Texture2D" uid="uid://dji4es8uslb4q" path="res://assets/sprites/stone-hatchet-16x16.png" id="15_264po"]
 [ext_resource type="PackedScene" uid="uid://bf30245ybc4js" path="res://scenes/items/pipe.tscn" id="16_sww3w"]
@@ -28,6 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://dpt2qp7jmjcsb" path="res://scenes/items/stick.tscn" id="21_e1j6l"]
 [ext_resource type="PackedScene" uid="uid://c1janvvxy5fvg" path="res://scenes/items/bow.tscn" id="21_pl11u"]
 [ext_resource type="PackedScene" uid="uid://cas1846o02eud" path="res://scenes/items/rock.tscn" id="23_pl11u"]
+[ext_resource type="Script" uid="uid://buedppd8lys2n" path="res://scripts/color_rect.gd" id="30_sgl2t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -348,6 +350,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("9_5newe")
+metadata/_edit_use_anchors_ = true
 
 [node name="bottom_inv_ui" parent="CanvasLayer/Control" unique_id=879348506 instance=ExtResource("19_264po")]
 z_index = 1
@@ -363,6 +366,7 @@ offset_top = -25.0
 offset_right = 82.0
 offset_bottom = 0.0
 grow_vertical = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="inv_ui" parent="CanvasLayer/Control" unique_id=878879538 instance=ExtResource("11_1kice")]
 z_index = 2
@@ -378,12 +382,15 @@ offset_top = -38.0
 offset_right = 77.67999
 offset_bottom = 39.880005
 script = null
+metadata/_edit_use_anchors_ = true
 
 [node name="Score" parent="CanvasLayer/Control" unique_id=1507311229 instance=ExtResource("9_0tnpc")]
 layout_mode = 0
-offset_right = 17.0
-offset_bottom = 6.375
+offset_left = 1.0
+offset_top = 14.0
+offset_bottom = 25.0
 scale = Vector2(1, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="HeldItem" type="TextureRect" parent="CanvasLayer/Control" unique_id=333471770]
 visible = false
@@ -392,6 +399,11 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
+
+[node name="hearts_container" parent="CanvasLayer/Control" unique_id=426554794 instance=ExtResource("13_suyxu")]
+layout_mode = 1
+offset_right = 46.0
+metadata/_edit_use_anchors_ = true
 
 [node name="StaticBody2D" parent="." unique_id=972958003 instance=ExtResource("9_qnb83")]
 position = Vector2(54, -39)
@@ -469,3 +481,20 @@ position = Vector2(45, 50)
 limit_bottom = 100
 position_smoothing_enabled = true
 script = ExtResource("6_dinhu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1697656074]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+custom_minimum_size = Vector2(2000, 350)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 1)
+script = ExtResource("30_sgl2t")
+
+[node name="Timer" type="Timer" parent="ColorRect" unique_id=470022097]
+wait_time = 0.1
+
+[connection signal="timeout" from="ColorRect/Timer" to="ColorRect" method="_on_timer_timeout"]

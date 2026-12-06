@@ -8,7 +8,6 @@
 [ext_resource type="Resource" uid="uid://7aaj8cc7tkt" path="res://craft_resources/bullet.tres" id="6_ms3w2"]
 
 [node name="CraftingSystem" type="Control" unique_id=1221013414 node_paths=PackedStringArray("craft_container", "queue")]
-z_index = 1
 layout_mode = 3
 anchor_right = 0.41300002
 anchor_bottom = 0.47500002

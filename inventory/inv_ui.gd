@@ -11,6 +11,7 @@ var was_weapon_dmg = 0
 var is_weapon: bool = false
 var player = null
 
+
 var item_visual_tmp: Sprite2D = null
 var amount_text_tmp: Label = null
 var dragged_index: int = -1
