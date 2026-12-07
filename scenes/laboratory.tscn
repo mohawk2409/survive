@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bpqid0osi8j6t" path="res://scripts/laboratory.gd" id="1_6mkvh"]
 [ext_resource type="Texture2D" uid="uid://d0sphrhg3sguv" path="res://assets/sprites/laboratoire_upgrade_128x88.png" id="2_6mkvh"]
 [ext_resource type="PackedScene" uid="uid://2ghk4g5iygtx" path="res://scenes/upgrading_system.tscn" id="3_6mkvh"]
+[ext_resource type="Script" uid="uid://bqatexrl8u6su" path="res://scripts/items_craft.gd" id="4_0qmye"]
+[ext_resource type="Resource" uid="uid://sccehkaef2fr" path="res://craft_resources/health.tres" id="5_7eomm"]
+[ext_resource type="Resource" uid="uid://c44snwdk5m3mw" path="res://craft_resources/boot_craft.tres" id="6_crtsx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a6vb0"]
 size = Vector2(129, 86)
@@ -27,6 +30,7 @@ offset_left = -148.0
 offset_top = -89.0
 offset_right = 142.0
 offset_bottom = 51.0
+crafts = Array[ExtResource("4_0qmye")]([ExtResource("5_7eomm"), ExtResource("6_crtsx")])
 metadata/_edit_use_anchors_ = true
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

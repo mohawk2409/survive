@@ -4,6 +4,8 @@ const queue_slot_node: PackedScene = preload("res://scenes/queue_slot.tscn")
 @onready var inv_ui: Control = $"../../CanvasLayer/Control"
 const HEART = preload("uid://o1cfludoxv82")
 const COIN = preload("uid://jyx12110wp6c")
+const UPGRADE = preload("uid://mi06kijcrvri")
+const BOOT = preload("uid://dahvup4c1or3n")
 @onready var game: Node2D = $"../.."
 @export var crafts: Array[Craft]:
 	set(value):
@@ -47,7 +49,6 @@ func _on_button_pressed() -> void:
 	if not selected_craft:
 		return
  
-
 	if COIN in selected_craft.items_needed:
 		if selected_craft.items_needed[COIN] == null:
 			return
@@ -83,9 +84,13 @@ func finished_crafting(item : Craft, node : Panel):
 		return
 	if item.product is Weapon:
 		inv_ui.add_item(item.product, item.product_amount, true)
-	elif item.product == HEART:
-		player.max_health += 1
-		game.upgradeHearts_g()
+	elif item.product == UPGRADE:
+		if item.name == "health":
+			player.max_health += 1
+			game.upgradeHearts_g()
+		elif item.name == "boot":
+			player.upgrade_speed()
+			print("boot !")
 	else:
 		inv_ui.add_item(item.product, item.product_amount)
 	node.queue_free()

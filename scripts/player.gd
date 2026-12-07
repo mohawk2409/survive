@@ -9,7 +9,8 @@ const ARROW = preload("uid://b6b7c3mpysrfp")
 var weapon = null
 @onready var colorRect : ColorRect = $"../ColorRect"
 #const knife = preload("res://inventory/knife.res")
-const SPEED = 300.0
+var speed = 300.0 #200.0
+var upgradeSpeed = 1
 var JUMP_VELOCITY = -400.0
 var damage = 1
 var health: int = 3
@@ -98,9 +99,9 @@ func _physics_process(delta: float) -> void:
 		is_attacking = false	
 	
 	if direction:
-		velocity.x = direction * SPEED*0.75
+		velocity.x = direction * speed*upgradeSpeed*0.75
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, speed)
 
 	move_and_slide()
 
@@ -132,3 +133,6 @@ func take_damage(value: int):
 	print(health)
 	if health == 0:
 		get_tree().call_deferred("reload_current_scene")
+		
+func upgrade_speed():
+	upgradeSpeed += 0.2

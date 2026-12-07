@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Craft" format=3 uid="uid://c44snwdk5m3mw"]
+
+[ext_resource type="Texture2D" uid="uid://divufqe2yohho" path="res://assets/sprites/items/Boot.png" id="1_nu1g6"]
+[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://inventory/inventory_item.gd" id="2_4n5et"]
+[ext_resource type="Resource" uid="uid://jyx12110wp6c" path="res://inventory/coin.tres" id="3_i2mql"]
+[ext_resource type="Resource" uid="uid://mi06kijcrvri" path="res://inventory/upgrade.tres" id="4_nu1g6"]
+[ext_resource type="Script" uid="uid://bqatexrl8u6su" path="res://scripts/items_craft.gd" id="5_u7hj7"]
+
+[resource]
+script = ExtResource("5_u7hj7")
+name = "boot"
+icon = ExtResource("1_nu1g6")
+items_needed = Dictionary[ExtResource("2_4n5et"), int]({
+ExtResource("3_i2mql"): 5
+})
+product = ExtResource("4_nu1g6")
+crafting_time = 1.0
+metadata/_custom_type_script = "uid://bqatexrl8u6su"

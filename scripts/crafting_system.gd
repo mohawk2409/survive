@@ -40,7 +40,6 @@ func selection(item : Craft, node : Panel):
 	selected_craft = item
 	selected_rect = Rect2(node.global_position, node.size)
 	queue_redraw()
-	print(item.name)
 
 func _on_button_pressed() -> void:
 	if not selected_craft:

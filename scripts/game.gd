@@ -26,4 +26,4 @@ func update_coins(value):
 
 func upgradeHearts_g():
 	hearts_container.upgradeHearts()
-	hearts_container.updateHearts(player.max_health+1)
+	hearts_container.updateHearts(player.health)

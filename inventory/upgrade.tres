@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://mi06kijcrvri"]
+
+[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://inventory/inventory_item.gd" id="1_671as"]
+[ext_resource type="Texture2D" uid="uid://b6ffr11p8n2k" path="res://assets/sprites/fruit.png" id="2_celxr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
+atlas = ExtResource("2_celxr")
+region = Rect2(0, 0, 16, 16)
+
+[resource]
+script = ExtResource("1_671as")
+name = "upgrade"
+texture = SubResource("AtlasTexture_fulsm")
+metadata/_custom_type_script = "uid://bvfexcx5v7txe"
