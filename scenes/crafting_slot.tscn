@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c4my7krtysccr" path="res://scripts/crafting_slot.gd" id="1_m5iqw"]
 
 [node name="crafting_slot" type="Panel" unique_id=1649601971]
-custom_minimum_size = Vector2(100, 15)
+custom_minimum_size = Vector2(160, 15)
 offset_right = 108.0
 offset_bottom = 15.0
 script = ExtResource("1_m5iqw")
@@ -12,9 +12,9 @@ script = ExtResource("1_m5iqw")
 unique_name_in_owner = true
 custom_minimum_size = Vector2(15, 13)
 layout_mode = 0
-offset_left = 84.0
+offset_left = 145.0
 offset_top = 1.0
-offset_right = 99.0
+offset_right = 160.0
 offset_bottom = 16.0
 expand_mode = 1
 
@@ -63,7 +63,7 @@ offset_left = -40.0
 offset_top = -15.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 3
+theme_override_font_sizes/font_size = 5
 horizontal_alignment = 2
 vertical_alignment = 2
 
@@ -86,7 +86,7 @@ offset_left = -40.0
 offset_top = -15.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 3
+theme_override_font_sizes/font_size = 5
 horizontal_alignment = 2
 vertical_alignment = 2
 
@@ -105,12 +105,11 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -34.5
+offset_left = -40.0
 offset_top = -15.0
-offset_right = 5.5
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 3
+theme_override_font_sizes/font_size = 5
 horizontal_alignment = 2
 vertical_alignment = 2
 
@@ -130,12 +129,12 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -30.0
+offset_left = -41.0
 offset_top = -15.0
-offset_right = 10.0
+offset_right = -1.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 3
+theme_override_font_sizes/font_size = 5
 horizontal_alignment = 2
 vertical_alignment = 2
 

@@ -6,7 +6,6 @@
 [ext_resource type="Resource" uid="uid://dmv2sdhnhreog" path="res://craft_resources/bow_craft.tres" id="4_2wysd"]
 [ext_resource type="Resource" uid="uid://bkx3svaxrxpon" path="res://craft_resources/radio_craft.tres" id="5_ms3w2"]
 [ext_resource type="Resource" uid="uid://7aaj8cc7tkt" path="res://craft_resources/bullet.tres" id="6_ms3w2"]
-[ext_resource type="Resource" uid="uid://sccehkaef2fr" path="res://craft_resources/health.tres" id="7_1eern"]
 
 [node name="CraftingSystem" type="Control" unique_id=1221013414 node_paths=PackedStringArray("craft_container", "queue")]
 layout_mode = 3
@@ -18,7 +17,7 @@ offset_bottom = 87.049995
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gqwwy")
-crafts = Array[ExtResource("2_682mr")]([ExtResource("3_6modl"), ExtResource("4_2wysd"), ExtResource("5_ms3w2"), ExtResource("6_ms3w2"), ExtResource("7_1eern")])
+crafts = Array[ExtResource("2_682mr")]([ExtResource("3_6modl"), ExtResource("4_2wysd"), ExtResource("5_ms3w2"), ExtResource("6_ms3w2")])
 craft_container = NodePath("Panel/ScrollContainer/Crafts")
 queue = NodePath("Panel2/ScrollContainer/Queue")
 
@@ -30,7 +29,7 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -59.0
+offset_left = -120.5
 offset_top = -49.0
 offset_right = 59.0
 offset_bottom = 49.0
@@ -56,12 +55,13 @@ vertical_alignment = 3
 layout_mode = 0
 offset_left = 8.0
 offset_top = 26.0
-offset_right = 105.0
+offset_right = 173.0
 offset_bottom = 86.0
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 3
 
 [node name="Crafts" type="VBoxContainer" parent="Panel/ScrollContainer" unique_id=1081640804]
+custom_minimum_size = Vector2(160, 15)
 layout_mode = 2
 
 [node name="Button" type="Button" parent="." unique_id=623604890]
@@ -99,21 +99,24 @@ theme_override_font_sizes/font_size = 9
 text = "Queue"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Panel2" unique_id=1226855088]
+custom_minimum_size = Vector2(30, 45)
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -15.5
-offset_top = -55.0
-offset_right = 21.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -22.5
+offset_right = 15.0
+offset_bottom = 22.5
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 3
 
 [node name="Queue" type="VBoxContainer" parent="Panel2/ScrollContainer" unique_id=1132480048]
+custom_minimum_size = Vector2(30, 45)
 layout_mode = 2
 size_flags_horizontal = 4
 

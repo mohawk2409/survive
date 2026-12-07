@@ -7,10 +7,15 @@ var craft : Craft:
 		craft = value
 		%Name.text = value.name
 		%Product.texture = value.icon
-		for i in range(value.items_needed.size()):
-			var key = value.items_needed.keys()[i]
-			%items.get_child(i).texture = key.texture
-			%items.get_child(i).find_child("amount").text = str(value.items_needed[key])
+		var boxes = %items.get_children()
+		var needed = value.items_needed.keys()
+		for i in range(boxes.size()):
+			if i < needed.size():
+				boxes[i].visible = true
+				boxes[i].texture = needed[i].texture
+				boxes[i].get_node("amount").text = str(value.items_needed[needed[i]])
+			else:
+				boxes[i].visible = false   # hidden boxes take no space
  
  
 func _on_gui_input(event):

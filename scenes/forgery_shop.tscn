@@ -19,9 +19,9 @@ position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_a6vb0")
 
 [node name="CraftingSystem" parent="." unique_id=1221013414 instance=ExtResource("3_es1c8")]
-offset_left = -149.0
+offset_left = -114.0
 offset_top = -75.0
-offset_right = 132.0
+offset_right = 167.0
 offset_bottom = 89.0
 scale = Vector2(0.8, 0.8)
 
