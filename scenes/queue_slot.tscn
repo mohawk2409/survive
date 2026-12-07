@@ -3,12 +3,13 @@
 [ext_resource type="Script" uid="uid://bxfsjq7qdpa2v" path="res://scripts/queue_slot.gd" id="1_u4r5n"]
 
 [node name="QueueSlot" type="Panel" unique_id=2132442198]
-custom_minimum_size = Vector2(15, 15)
+custom_minimum_size = Vector2(30, 30)
 offset_right = 30.0
 offset_bottom = 30.0
 script = ExtResource("1_u4r5n")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1059397305]
+texture_filter = 1
 custom_minimum_size = Vector2(15, 15)
 layout_mode = 1
 anchors_preset = 15
@@ -16,6 +17,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1227488188]
 layout_mode = 1

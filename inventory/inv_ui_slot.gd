@@ -1,6 +1,5 @@
 class_name InvUISlot
 extends Panel
-
 @onready var item_visual: Sprite2D = $CenterContainer/Panel/item_display
 @onready var amount_text: Label = $CenterContainer/Panel/Label
 var holding_item = null

@@ -18,17 +18,18 @@
 [ext_resource type="PackedScene" uid="uid://ddyhk8bmpuf04" path="res://scenes/house.tscn" id="11_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://5udngoict57y" path="res://scenes/items/string.tscn" id="13_37s47"]
 [ext_resource type="PackedScene" uid="uid://bb84dxq3uqk6v" path="res://scenes/heart_container.tscn" id="13_suyxu"]
-[ext_resource type="Script" uid="uid://c28dd7213dpph" path="res://inventory/weapon.gd" id="14_ssvqc"]
-[ext_resource type="Texture2D" uid="uid://dji4es8uslb4q" path="res://assets/sprites/stone-hatchet-16x16.png" id="15_264po"]
+[ext_resource type="PackedScene" uid="uid://ca8fjppsnsrgo" path="res://scenes/panel.tscn" id="14_wljb1"]
+[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://inventory/inventory_item.gd" id="15_twgab"]
+[ext_resource type="Resource" uid="uid://dsoqmpolunhj7" path="res://inventory/pipe.tres" id="16_02fa5"]
 [ext_resource type="PackedScene" uid="uid://bf30245ybc4js" path="res://scenes/items/pipe.tscn" id="16_sww3w"]
-[ext_resource type="Resource" uid="uid://v3pic8i080ot" path="res://inventory/player_inv.tres" id="17_bhx41"]
+[ext_resource type="Resource" uid="uid://b6b7c3mpysrfp" path="res://inventory/arrow.tres" id="17_nepv3"]
+[ext_resource type="Resource" uid="uid://bl5k00xvgbq8f" path="res://inventory/string.tres" id="18_7025r"]
 [ext_resource type="PackedScene" uid="uid://cebpx1imfycsa" path="res://scenes/bottom_bar_ui.tscn" id="19_264po"]
-[ext_resource type="PackedScene" uid="uid://ck1pirfcjsox5" path="res://scenes/items/axe.tscn" id="19_bt5mj"]
+[ext_resource type="Resource" uid="uid://ukk6om2kwj2k" path="res://inventory/stick.tres" id="19_m4url"]
 [ext_resource type="PackedScene" uid="uid://ch8kdwdmgqpsb" path="res://scenes/laboratory.tscn" id="19_qouja"]
 [ext_resource type="PackedScene" uid="uid://cqfgwvkrkuqjc" path="res://scenes/items/arrow.tscn" id="20_bhx41"]
 [ext_resource type="PackedScene" uid="uid://cmdvc6ircsrkj" path="res://scenes/items/knife.tscn" id="20_bt5mj"]
 [ext_resource type="PackedScene" uid="uid://dpt2qp7jmjcsb" path="res://scenes/items/stick.tscn" id="21_e1j6l"]
-[ext_resource type="PackedScene" uid="uid://c1janvvxy5fvg" path="res://scenes/items/bow.tscn" id="21_pl11u"]
 [ext_resource type="PackedScene" uid="uid://cas1846o02eud" path="res://scenes/items/rock.tscn" id="23_pl11u"]
 [ext_resource type="Script" uid="uid://buedppd8lys2n" path="res://scripts/color_rect.gd" id="30_sgl2t"]
 
@@ -265,13 +266,6 @@ _data = {
 &"movement": SubResource("Animation_p57ef")
 }
 
-[sub_resource type="Resource" id="Resource_rysoc"]
-script = ExtResource("14_ssvqc")
-damage = 3
-name = "axe"
-texture = ExtResource("15_264po")
-metadata/_custom_type_script = "uid://c28dd7213dpph"
-
 [node name="Game" type="Node2D" unique_id=1945572486]
 script = ExtResource("1_u5sy4")
 
@@ -406,9 +400,26 @@ layout_mode = 1
 offset_right = 46.0
 metadata/_edit_use_anchors_ = true
 
+[node name="Panel" parent="CanvasLayer/Control" unique_id=1090960662 instance=ExtResource("14_wljb1")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -46.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 50.0
+grow_horizontal = 0
+
 [node name="StaticBody2D" parent="." unique_id=972958003 instance=ExtResource("9_qnb83")]
 position = Vector2(54, -39)
 scale = Vector2(2, 2)
+items = Dictionary[ExtResource("15_twgab"), int]({
+ExtResource("16_02fa5"): 1,
+ExtResource("17_nepv3"): 5,
+ExtResource("18_7025r"): 3,
+ExtResource("19_m4url"): 3
+})
 
 [node name="crafting_building" parent="." unique_id=977264550 instance=ExtResource("11_ir15t")]
 position = Vector2(-338, 21)
@@ -425,17 +436,6 @@ position = Vector2(-169, 3)
 [node name="laboratory" parent="." unique_id=1761425831 instance=ExtResource("19_qouja")]
 position = Vector2(1066, -67)
 scale = Vector2(0.8, 0.8)
-
-[node name="axe" parent="." unique_id=1302589373 instance=ExtResource("19_bt5mj")]
-position = Vector2(-74, 53)
-
-[node name="axe2" parent="." unique_id=1480908147 instance=ExtResource("19_bt5mj")]
-position = Vector2(-61.000008, 28.99999)
-rotation = -0.0004382881
-item = SubResource("Resource_rysoc")
-
-[node name="axe_test" parent="." unique_id=1659856762 instance=ExtResource("19_bt5mj")]
-position = Vector2(-11, 55)
 
 [node name="arrow" parent="." unique_id=1794907075 instance=ExtResource("20_bhx41")]
 position = Vector2(-6, -24)
@@ -461,9 +461,6 @@ position = Vector2(-36, 55)
 [node name="knife" parent="." unique_id=772353957 instance=ExtResource("20_bt5mj")]
 position = Vector2(-89, 56)
 
-[node name="bow" parent="." unique_id=579060060 instance=ExtResource("21_pl11u")]
-position = Vector2(8, 55)
-
 [node name="Area2D4" parent="." unique_id=1643606584 instance=ExtResource("21_e1j6l")]
 position = Vector2(-14, 30)
 
@@ -483,7 +480,12 @@ position = Vector2(53, 3)
 position = Vector2(45, 50)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=623719277]
-limit_bottom = 100
+position = Vector2(0, -10)
+offset = Vector2(0, -30)
+limit_left = -9999693
+limit_top = -9999979
+limit_right = 10000307
+limit_bottom = 121
 position_smoothing_enabled = true
 script = ExtResource("6_dinhu")
 
@@ -494,6 +496,10 @@ custom_minimum_size = Vector2(2000, 350)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -682.0
+offset_top = -155.0
+offset_right = 1318.0
+offset_bottom = 195.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2

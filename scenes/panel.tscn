@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ca8fjppsnsrgo"]
+
+[node name="Panel" type="Panel" unique_id=1090960662]
+offset_top = -23.0
+offset_right = 46.0
+offset_bottom = 27.0
+
+[node name="Label" type="Label" parent="." unique_id=1482698637]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 6
+text = "move : arrows
+attack : R
+inventory : E
+Open chest : F
+"
