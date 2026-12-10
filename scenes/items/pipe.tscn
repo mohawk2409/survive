@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bf30245ybc4js"]
 
-[ext_resource type="Script" uid="uid://dey3lcgrubpbf" path="res://scripts/weapon_pickable.gd" id="1_234el"]
+[ext_resource type="Script" uid="uid://dey3lcgrubpbf" path="res://scripts/inventory/weapon_pickable.gd" id="1_234el"]
 [ext_resource type="Resource" uid="uid://dsoqmpolunhj7" path="res://inventory/pipe.tres" id="2_3unii"]
 [ext_resource type="Texture2D" uid="uid://bs1biaovrke3o" path="res://assets/sprites/items/pipe_16x16.png" id="3_yfduh"]
 

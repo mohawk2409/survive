@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crpw0xl732equ"]
 
-[ext_resource type="Script" uid="uid://codd8bwy1y1l2" path="res://scripts/pickable_item.gd" id="1_rgi0q"]
+[ext_resource type="Script" uid="uid://codd8bwy1y1l2" path="res://scripts/inventory/pickable_item.gd" id="1_rgi0q"]
 [ext_resource type="Resource" uid="uid://bf1nnxf081fxu" path="res://inventory/battery.tres" id="2_ox70r"]
 [ext_resource type="Texture2D" uid="uid://c8il613li3pn3" path="res://assets/sprites/items/battery_16x16.png" id="3_rgi0q"]
 

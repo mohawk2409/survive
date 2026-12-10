@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://haa6uie8oxs7"]
+
+[ext_resource type="Texture2D" uid="uid://b86ocfi4k7a4" path="res://assets/sprites/house_interior/house_interior_tiles.png" id="1_atap6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nepv3"]
+size = Vector2(16, 15.875)
+
+[node name="platform_house" type="AnimatableBody2D" unique_id=621855591]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1401532496]
+texture = ExtResource("1_atap6")
+region_enabled = true
+region_rect = Rect2(0, 16, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1614004294]
+position = Vector2(0, 0.0625)
+shape = SubResource("RectangleShape2D_nepv3")
+one_way_collision = true

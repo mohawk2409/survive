@@ -46,6 +46,7 @@ func enemy_take_damage(amount: int) -> void:
 	print("health: ", health)
 	if health <= 0:
 		print("The enemy is dead")
+		GameState.mark_removed(self)
 		queue_free()
 		game.handle_coins(3)
 	show_hitbox = not show_hitbox

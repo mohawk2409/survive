@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://jyx12110wp6c"]
 
-[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://inventory/inventory_item.gd" id="1_2uw8y"]
+[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://scripts/inventory/inventory_item.gd" id="1_2uw8y"]
 [ext_resource type="Texture2D" uid="uid://cu0kbp5sl3b0i" path="res://assets/sprites/coin.png" id="2_503cc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qouja"]

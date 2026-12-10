@@ -10,16 +10,17 @@
 [ext_resource type="PackedScene" uid="uid://b4f18ge3x0ddx" path="res://scenes/killzone.tscn" id="5_iywne"]
 [ext_resource type="Script" uid="uid://dy50meknmxcoo" path="res://scripts/camera_2d.gd" id="6_dinhu"]
 [ext_resource type="PackedScene" uid="uid://by7we5eb5m8op" path="res://scenes/enemy.tscn" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://ft6bl0fly4a3" path="res://scenes/items/potion.tscn" id="8_nepv3"]
 [ext_resource type="PackedScene" uid="uid://pv6brclxefg3" path="res://scenes/scores.tscn" id="9_0tnpc"]
-[ext_resource type="Script" uid="uid://b8l8l28vp16id" path="res://inventory/inv_ui.gd" id="9_5newe"]
-[ext_resource type="PackedScene" uid="uid://dpuufdfmb5n1t" path="res://scenes/chest.tscn" id="9_qnb83"]
-[ext_resource type="PackedScene" uid="uid://n61kjt0wc4vv" path="res://inventory/inv_ui.tscn" id="11_1kice"]
-[ext_resource type="PackedScene" uid="uid://cg1nb8x6av67s" path="res://scenes/forgery_shop.tscn" id="11_ir15t"]
-[ext_resource type="PackedScene" uid="uid://ddyhk8bmpuf04" path="res://scenes/house.tscn" id="11_kvpfn"]
+[ext_resource type="Script" uid="uid://b8l8l28vp16id" path="res://scripts/inventory/inv_ui.gd" id="9_5newe"]
+[ext_resource type="PackedScene" uid="uid://dpuufdfmb5n1t" path="res://scenes/chest/chest.tscn" id="9_qnb83"]
+[ext_resource type="PackedScene" uid="uid://n61kjt0wc4vv" path="res://scenes/inv_ui.tscn" id="11_1kice"]
+[ext_resource type="PackedScene" uid="uid://cg1nb8x6av67s" path="res://scenes/construction/forgery_shop.tscn" id="11_ir15t"]
+[ext_resource type="PackedScene" uid="uid://ddyhk8bmpuf04" path="res://scenes/construction/house.tscn" id="11_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://5udngoict57y" path="res://scenes/items/string.tscn" id="13_37s47"]
 [ext_resource type="PackedScene" uid="uid://bb84dxq3uqk6v" path="res://scenes/heart_container.tscn" id="13_suyxu"]
 [ext_resource type="PackedScene" uid="uid://ca8fjppsnsrgo" path="res://scenes/panel.tscn" id="14_wljb1"]
-[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://inventory/inventory_item.gd" id="15_twgab"]
+[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://scripts/inventory/inventory_item.gd" id="15_twgab"]
 [ext_resource type="PackedScene" uid="uid://iu5mhmnsh2fi" path="res://scenes/damage.tscn" id="15_v2yb1"]
 [ext_resource type="Resource" uid="uid://dsoqmpolunhj7" path="res://inventory/pipe.tres" id="16_02fa5"]
 [ext_resource type="Script" uid="uid://bnled3y5muf1w" path="res://scripts/for_changing.gd" id="16_nepv3"]
@@ -28,14 +29,14 @@
 [ext_resource type="Resource" uid="uid://bl5k00xvgbq8f" path="res://inventory/string.tres" id="18_7025r"]
 [ext_resource type="PackedScene" uid="uid://cebpx1imfycsa" path="res://scenes/bottom_bar_ui.tscn" id="19_264po"]
 [ext_resource type="Resource" uid="uid://ukk6om2kwj2k" path="res://inventory/stick.tres" id="19_m4url"]
-[ext_resource type="PackedScene" uid="uid://ch8kdwdmgqpsb" path="res://scenes/laboratory.tscn" id="19_qouja"]
+[ext_resource type="PackedScene" uid="uid://ch8kdwdmgqpsb" path="res://scenes/construction/laboratory.tscn" id="19_qouja"]
 [ext_resource type="PackedScene" uid="uid://cqfgwvkrkuqjc" path="res://scenes/items/arrow.tscn" id="20_bhx41"]
 [ext_resource type="PackedScene" uid="uid://cmdvc6ircsrkj" path="res://scenes/items/knife.tscn" id="20_bt5mj"]
 [ext_resource type="PackedScene" uid="uid://dpt2qp7jmjcsb" path="res://scenes/items/stick.tscn" id="21_e1j6l"]
 [ext_resource type="PackedScene" uid="uid://cas1846o02eud" path="res://scenes/items/rock.tscn" id="23_pl11u"]
 [ext_resource type="Script" uid="uid://buedppd8lys2n" path="res://scripts/color_rect.gd" id="30_sgl2t"]
-[ext_resource type="PackedScene" uid="uid://bcoo586exuqeo" path="res://scenes/bottle.tscn" id="31_js0lu"]
-[ext_resource type="PackedScene" uid="uid://decvshecfpexi" path="res://scenes/bullet.tscn" id="32_twgab"]
+[ext_resource type="PackedScene" uid="uid://bcoo586exuqeo" path="res://scenes/chest/bottle.tscn" id="31_js0lu"]
+[ext_resource type="PackedScene" uid="uid://decvshecfpexi" path="res://scenes/items/bullet.tscn" id="32_twgab"]
 [ext_resource type="PackedScene" uid="uid://dnouyv0kxny5x" path="res://scenes/items/gun.tscn" id="33_02fa5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_twgab"]
@@ -331,6 +332,9 @@ position = Vector2(236, -22)
 libraries/ = SubResource("AnimationLibrary_iywne")
 autoplay = &"move"
 
+[node name="Area2D" parent="Platforms" unique_id=739423097 instance=ExtResource("8_nepv3")]
+position = Vector2(5, 46)
+
 [node name="Enemies" type="Node" parent="." unique_id=1974644516]
 
 [node name="Enemy" parent="Enemies" unique_id=419548373 instance=ExtResource("6_p57ef")]
@@ -439,7 +443,7 @@ ExtResource("19_m4url"): 3
 [node name="crafting_building" parent="." unique_id=977264550 instance=ExtResource("11_ir15t")]
 position = Vector2(-338, 21)
 
-[node name="Area2D2" parent="." unique_id=739423097 instance=ExtResource("13_37s47")]
+[node name="Area2D2" parent="." unique_id=1303284624 instance=ExtResource("13_37s47")]
 position = Vector2(-105, 55)
 
 [node name="pipe" parent="." unique_id=1240520262 instance=ExtResource("16_sww3w")]
@@ -510,6 +514,9 @@ z_index = 1
 position = Vector2(-152, 46)
 shape = SubResource("RectangleShape2D_twgab")
 
+[node name="Marker2D" type="Marker2D" parent="for_changing" unique_id=939434905]
+position = Vector2(-152, 61)
+
 [node name="bullet2" parent="." unique_id=1954073567 instance=ExtResource("32_twgab")]
 position = Vector2(24, 3)
 
@@ -530,10 +537,10 @@ script = ExtResource("6_dinhu")
 modulate = Color(1, 1, 1, 0)
 z_index = 1
 custom_minimum_size = Vector2(2000, 350)
-offset_left = -753.0
-offset_top = 266.0
-offset_right = 1247.0
-offset_bottom = 669.0
+offset_left = -677.0
+offset_top = 157.0
+offset_right = 1323.0
+offset_bottom = 560.0
 mouse_filter = 2
 color = Color(1, 0, 0, 1)
 script = ExtResource("30_sgl2t")

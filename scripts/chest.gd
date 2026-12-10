@@ -15,7 +15,7 @@ func interact(interacter: Node2D) -> void:
 		is_opened = true
 		await animations.animation_finished
 		spawn_and_collect(interacter)
-
+		GameState.mark_opened(self)
 
 func spawn_and_collect(interacter: Node2D) -> void:
 	for i: InvItem in items:
@@ -39,3 +39,9 @@ func spawn_and_collect(interacter: Node2D) -> void:
 				elif i is InvItem:
 					interacter.inv.insert(i)
 				)
+
+
+func set_opened() -> void:
+	is_opened = true
+	animations.play("opening")
+	animations.seek(animations.current_animation_length, true)

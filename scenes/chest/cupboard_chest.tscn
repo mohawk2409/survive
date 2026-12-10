@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dlh4wlfc8w6e6"]
+
+[ext_resource type="Script" uid="uid://0okd4tg7ansk" path="res://scripts/bottle.gd" id="1_1iitc"]
+[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://scripts/inventory/inventory_item.gd" id="2_8tj5w"]
+[ext_resource type="Resource" uid="uid://o1cfludoxv82" path="res://inventory/heart.tres" id="3_gdr64"]
+[ext_resource type="Texture2D" uid="uid://cjcvera8pru0y" path="res://assets/sprites/house_interior/cupboard.png" id="4_vrf28"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q2db8"]
+size = Vector2(7.65625, 5.78125)
+
+[node name="bottle_chest" type="StaticBody2D" unique_id=972958003]
+scale = Vector2(1.6, 1.6)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_1iitc")
+items = Dictionary[ExtResource("2_8tj5w"), int]({
+ExtResource("3_gdr64"): 1
+})
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1690180704]
+z_index = 1
+position = Vector2(4.2968755, -0.3906244)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_q2db8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=936127237]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_vrf28")
+region_rect = Rect2(0, 96, 32, 32)
+
+[node name="ItemStart" type="Marker2D" parent="." unique_id=2082261616]
+position = Vector2(0, -2)
+
+[node name="ItemEnd" type="Marker2D" parent="." unique_id=459724183]
+position = Vector2(0, -14)

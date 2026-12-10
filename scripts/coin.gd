@@ -7,4 +7,5 @@ const Game = preload("uid://375dofuor7hs")
 func _on_body_entered(_body: Node2D) -> void:
 	print("+1 coin")
 	game.handle_coins(1)
+	GameState.mark_removed(self)
 	queue_free()

@@ -7,6 +7,7 @@ const PIPE = preload("uid://dsoqmpolunhj7")
 const BOW = preload("uid://cr0bn43p8iyku")
 const ARROW = preload("uid://b6b7c3mpysrfp")
 const BULLET = preload("uid://br8ginhq2ev8d")
+const LIFE_POTION = preload("uid://dw0r06xno11gv")
 var weapon = null
 @onready var colorRect : ColorRect = $"../ColorRect"
 var speed = 300 #200.0 
@@ -79,6 +80,11 @@ func _physics_process(delta: float) -> void:
 		for area in area_2d.get_overlapping_areas():
 			if area.is_in_group("enemy_hurtbox"):
 				area.get_parent().enemy_take_damage(damage)
+	if Input.is_action_just_pressed("fly"):
+		if inv.slots[0].item == LIFE_POTION:
+			if health < max_health:
+				inv.remove_item(LIFE_POTION,1)
+				health += 1
 	if not is_attacking:
 		if is_on_floor():
 			if direction == 0 and inv.slots[0].item == KNIFE: # Verify if 
@@ -118,6 +124,7 @@ func collect(item, is_not_stackable = false):
 
 func get_health():
 	return health
+
 
 func set_damage(value: int):
 	damage += value

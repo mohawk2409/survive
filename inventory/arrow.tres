@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="BowWeapon" format=3 uid="uid://b6b7c3mpysrfp"]
 
 [ext_resource type="Resource" uid="uid://v3pic8i080ot" path="res://inventory/player_inv.tres" id="1_gylhh"]
-[ext_resource type="Script" uid="uid://xy25ttv7lsp" path="res://bowWeapon.gd" id="1_wgtgc"]
+[ext_resource type="Script" uid="uid://xy25ttv7lsp" path="res://scripts/inventory/bowWeapon.gd" id="1_wgtgc"]
 [ext_resource type="Texture2D" uid="uid://c07g8038ngbgt" path="res://assets/sprites/AssetsSpritesheet.png" id="3_gylhh"]
 
 [resource]

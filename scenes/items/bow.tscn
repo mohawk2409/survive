@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c1janvvxy5fvg"]
 
-[ext_resource type="Script" uid="uid://dey3lcgrubpbf" path="res://scripts/weapon_pickable.gd" id="1_5vvi2"]
+[ext_resource type="Script" uid="uid://dey3lcgrubpbf" path="res://scripts/inventory/weapon_pickable.gd" id="1_5vvi2"]
 [ext_resource type="Resource" uid="uid://cr0bn43p8iyku" path="res://inventory/bow.tres" id="2_ev5um"]
 [ext_resource type="Texture2D" uid="uid://dqtpye4aa8v2c" path="res://assets/sprites/items/bow_16x16.png" id="3_njyb8"]
 

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Craft" format=3 uid="uid://7aaj8cc7tkt"]
 
 [ext_resource type="Texture2D" uid="uid://b4abt0m1wvb8d" path="res://assets/sprites/bullets_16x16.png" id="1_cyanb"]
-[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://inventory/inventory_item.gd" id="2_qxrid"]
+[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://scripts/inventory/inventory_item.gd" id="2_qxrid"]
 [ext_resource type="Resource" uid="uid://6ncsf4ccuseg" path="res://inventory/gunpowder.tres" id="3_qxrid"]
 [ext_resource type="Resource" uid="uid://dfqtwfejvadim" path="res://inventory/steelingot.tres" id="4_umhct"]
 [ext_resource type="Script" uid="uid://bqatexrl8u6su" path="res://scripts/items_craft.gd" id="4_wubkh"]

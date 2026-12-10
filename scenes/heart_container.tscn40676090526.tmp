@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bb84dxq3uqk6v"]
+
+[ext_resource type="Script" uid="uid://6ud366wh6e8m" path="res://scripts/heart_container.gd" id="1_srcrn"]
+
+[node name="hearts_container" type="HBoxContainer" unique_id=426554794]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 2
+script = ExtResource("1_srcrn")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cebpx1imfycsa"]
 
 [ext_resource type="Texture2D" uid="uid://ba3svsedc525m" path="res://inventory/inventory-background.png" id="1_qp8hl"]
-[ext_resource type="PackedScene" uid="uid://yfngsuuelvbx" path="res://inventory/inv_ui_slot.tscn" id="2_8e8qy"]
+[ext_resource type="PackedScene" uid="uid://yfngsuuelvbx" path="res://scenes/inv_ui_slot.tscn" id="2_8e8qy"]
 
 [node name="bottom_inv_ui" type="Control" unique_id=879348506]
 custom_minimum_size = Vector2(90, 20)

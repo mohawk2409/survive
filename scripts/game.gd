@@ -12,7 +12,9 @@ const Scores = preload("uid://c0hxu03wlcdic")
 var count_coins = 0;
 
 func _ready():
-	hearts_container.setMaxHearts(player.health)
+	GameState.restore(self)
+	hearts_container.setMaxHearts(player.max_health)
+	hearts_container.updateHearts(player.health)
 	damage_container.set_damage()
 
 func _process(delta: float) -> void:

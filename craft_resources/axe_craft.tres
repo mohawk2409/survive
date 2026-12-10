@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Craft" format=3 uid="uid://cqw2y8hcqbkih"]
 
 [ext_resource type="Texture2D" uid="uid://dji4es8uslb4q" path="res://assets/sprites/stone-hatchet-16x16.png" id="1_fqt7a"]
-[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://inventory/inventory_item.gd" id="2_t4q73"]
+[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://scripts/inventory/inventory_item.gd" id="2_t4q73"]
 [ext_resource type="Resource" uid="uid://ukk6om2kwj2k" path="res://inventory/stick.tres" id="3_no8hy"]
 [ext_resource type="Resource" uid="uid://1vb0vj05oexh" path="res://inventory/rock.tres" id="4_t4q73"]
 [ext_resource type="Resource" uid="uid://cqp1bwx8dklci" path="res://axe.tres" id="5_t4q73"]

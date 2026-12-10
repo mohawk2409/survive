@@ -13,6 +13,14 @@ func updateHearts(currentHealth: int):
 		hearts[i].update(i < currentHealth)
 	for i in range(currentHealth, hearts.size()):
 		hearts[i].update(false)
+		
 
 func upgradeHearts():
 	add_child(HeartGuiClass.instantiate())
+
+func heal(currentHealth: int, value: int):
+	var hearts = get_children()
+	if currentHealth+value > hearts.size():
+		value = hearts.size()
+	for i in range(currentHealth, value):
+		hearts[i].update(true)

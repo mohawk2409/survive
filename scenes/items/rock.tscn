@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cas1846o02eud"]
 
-[ext_resource type="Script" uid="uid://codd8bwy1y1l2" path="res://scripts/pickable_item.gd" id="1_mek2u"]
+[ext_resource type="Script" uid="uid://codd8bwy1y1l2" path="res://scripts/inventory/pickable_item.gd" id="1_mek2u"]
 [ext_resource type="Resource" uid="uid://1vb0vj05oexh" path="res://inventory/rock.tres" id="2_ik6fu"]
 [ext_resource type="Texture2D" uid="uid://c76twrawnqqvw" path="res://assets/sprites/items/rock_16x16.png" id="3_ik6fu"]
 

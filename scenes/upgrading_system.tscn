@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://2ghk4g5iygtx"]
 
-[ext_resource type="Script" uid="uid://rfsmxos3i8ap" path="res://upgrading_system.gd" id="1_gs6e5"]
+[ext_resource type="Script" uid="uid://rfsmxos3i8ap" path="res://scripts/upgrading_system.gd" id="1_gs6e5"]
 [ext_resource type="Script" uid="uid://bqatexrl8u6su" path="res://scripts/items_craft.gd" id="2_d5ke6"]
 [ext_resource type="Resource" uid="uid://sccehkaef2fr" path="res://craft_resources/health.tres" id="3_2kso6"]
 

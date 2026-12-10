@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Craft" format=3 uid="uid://sccehkaef2fr"]
 
 [ext_resource type="Texture2D" uid="uid://b8txf251rfwbr" path="res://assets/sprites/heart_16x16.png" id="1_c2l6x"]
-[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://inventory/inventory_item.gd" id="2_82tyn"]
+[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://scripts/inventory/inventory_item.gd" id="2_82tyn"]
 [ext_resource type="Resource" uid="uid://jyx12110wp6c" path="res://inventory/coin.tres" id="3_70jnb"]
 [ext_resource type="Script" uid="uid://bqatexrl8u6su" path="res://scripts/items_craft.gd" id="3_b270y"]
 [ext_resource type="Resource" uid="uid://mi06kijcrvri" path="res://inventory/upgrade.tres" id="4_b270y"]

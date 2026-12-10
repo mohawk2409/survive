@@ -13,4 +13,4 @@ func _process(delta):
 	if entered:
 		if Input.is_action_just_pressed("fly"):
 			print("hey")
-			get_tree().change_scene_to_file("res://scenes/room_1_house_1.tscn")
+			GameState.go_to("res://scenes/room_1_house_1.tscn", ^"HouseInterior/Spawn")

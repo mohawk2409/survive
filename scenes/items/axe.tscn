@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ck1pirfcjsox5"]
 
-[ext_resource type="Script" uid="uid://dey3lcgrubpbf" path="res://scripts/weapon_pickable.gd" id="1_cer7k"]
+[ext_resource type="Script" uid="uid://dey3lcgrubpbf" path="res://scripts/inventory/weapon_pickable.gd" id="1_cer7k"]
 [ext_resource type="Resource" uid="uid://cqp1bwx8dklci" path="res://axe.tres" id="2_f40fb"]
 [ext_resource type="Texture2D" uid="uid://dji4es8uslb4q" path="res://assets/sprites/stone-hatchet-16x16.png" id="3_78xoe"]
 
