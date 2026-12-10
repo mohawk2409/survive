@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://inventory/inventory_item.gd" id="15_twgab"]
 [ext_resource type="PackedScene" uid="uid://iu5mhmnsh2fi" path="res://scenes/damage.tscn" id="15_v2yb1"]
 [ext_resource type="Resource" uid="uid://dsoqmpolunhj7" path="res://inventory/pipe.tres" id="16_02fa5"]
+[ext_resource type="Script" uid="uid://bnled3y5muf1w" path="res://scripts/for_changing.gd" id="16_nepv3"]
 [ext_resource type="PackedScene" uid="uid://bf30245ybc4js" path="res://scenes/items/pipe.tscn" id="16_sww3w"]
 [ext_resource type="Resource" uid="uid://b6b7c3mpysrfp" path="res://inventory/arrow.tres" id="17_nepv3"]
 [ext_resource type="Resource" uid="uid://bl5k00xvgbq8f" path="res://inventory/string.tres" id="18_7025r"]
@@ -37,7 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://decvshecfpexi" path="res://scenes/bullet.tscn" id="32_twgab"]
 [ext_resource type="PackedScene" uid="uid://dnouyv0kxny5x" path="res://scenes/items/gun.tscn" id="33_02fa5"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_twgab"]
 texture = ExtResource("2_yqjtg")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
@@ -200,7 +201,7 @@ texture = ExtResource("2_yqjtg")
 2:4/size_in_atlas = Vector2i(3, 3)
 2:4/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0tnpc"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_02fa5"]
 texture = ExtResource("3_gee14")
 0:0/0 = 0
 1:0/0 = 0
@@ -215,16 +216,16 @@ texture = ExtResource("3_gee14")
 10:0/0 = 0
 11:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kvpfn"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nepv3"]
 texture = ExtResource("4_vtaks")
 0:0/size_in_atlas = Vector2i(8, 7)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_a6vb0"]
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_lnu2h")
-sources/1 = SubResource("TileSetAtlasSource_0tnpc")
-sources/2 = SubResource("TileSetAtlasSource_kvpfn")
+sources/0 = SubResource("TileSetAtlasSource_twgab")
+sources/1 = SubResource("TileSetAtlasSource_02fa5")
+sources/2 = SubResource("TileSetAtlasSource_nepv3")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_iywne"]
 
@@ -269,6 +270,9 @@ _data = {
 &"move": SubResource("Animation_lbhrr"),
 &"movement": SubResource("Animation_p57ef")
 }
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_twgab"]
+size = Vector2(14.25, 31.5)
 
 [node name="Game" type="Node2D" unique_id=1945572486]
 script = ExtResource("1_u5sy4")
@@ -496,6 +500,15 @@ position = Vector2(23, 21)
 [node name="gun" parent="." unique_id=167446583 instance=ExtResource("33_02fa5")]
 position = Vector2(24, 39)
 
+[node name="for_changing" type="Area2D" parent="." unique_id=1988704556]
+position = Vector2(-1, 1)
+script = ExtResource("16_nepv3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="for_changing" unique_id=917749756]
+z_index = 1
+position = Vector2(-152, 46)
+shape = SubResource("RectangleShape2D_twgab")
+
 [node name="bullet2" parent="." unique_id=1954073567 instance=ExtResource("32_twgab")]
 position = Vector2(24, 3)
 
@@ -516,10 +529,10 @@ script = ExtResource("6_dinhu")
 modulate = Color(1, 1, 1, 0)
 z_index = 1
 custom_minimum_size = Vector2(2000, 350)
-offset_left = -684.0
-offset_top = -187.0
-offset_right = 1316.0
-offset_bottom = 216.0
+offset_left = -753.0
+offset_top = 266.0
+offset_right = 1247.0
+offset_bottom = 669.0
 mouse_filter = 2
 color = Color(1, 0, 0, 1)
 script = ExtResource("30_sgl2t")
@@ -527,4 +540,6 @@ script = ExtResource("30_sgl2t")
 [node name="Timer" type="Timer" parent="ColorRect" unique_id=470022097]
 wait_time = 0.1
 
+[connection signal="body_entered" from="for_changing" to="for_changing" method="_on_body_entered"]
+[connection signal="body_exited" from="for_changing" to="for_changing" method="_on_body_exited"]
 [connection signal="timeout" from="ColorRect/Timer" to="ColorRect" method="_on_timer_timeout"]

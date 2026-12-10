@@ -8,7 +8,7 @@
 
 [resource]
 script = ExtResource("5_u7hj7")
-name = "boot"
+name = "speed"
 icon = ExtResource("1_nu1g6")
 items_needed = Dictionary[ExtResource("2_4n5et"), int]({
 ExtResource("3_i2mql"): 5

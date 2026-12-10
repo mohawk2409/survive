@@ -87,10 +87,11 @@ func finished_crafting(item : Craft, node : Panel):
 		inv_ui.add_item(item.product, item.product_amount)
 	node.queue_free()
 	print(item.name +" added.")
-"""
+
 func open():
 	visible = true
+	is_open = true
 
 func close():
 	visible = false
-"""
+	is_open = false

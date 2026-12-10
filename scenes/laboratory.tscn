@@ -23,6 +23,7 @@ position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_a6vb0")
 
 [node name="UpgradingSystem" parent="." unique_id=1221013414 instance=ExtResource("3_6mkvh")]
+visible = false
 anchors_preset = -1
 anchor_right = 0.0
 anchor_bottom = 0.0

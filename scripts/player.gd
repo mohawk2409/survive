@@ -9,8 +9,7 @@ const ARROW = preload("uid://b6b7c3mpysrfp")
 const BULLET = preload("uid://br8ginhq2ev8d")
 var weapon = null
 @onready var colorRect : ColorRect = $"../ColorRect"
-#const knife = preload("res://inventory/knife.res")
-var speed = 200.0
+var speed = 300 #200.0 
 var upgradeSpeed = 1
 var JUMP_VELOCITY = -400.0
 var damage = 1
@@ -79,10 +78,7 @@ func _physics_process(delta: float) -> void:
 		collision_shape_2d.visible = true
 		for area in area_2d.get_overlapping_areas():
 			if area.is_in_group("enemy_hurtbox"):
-				var item = inv.slots[0].item
-				print("damage : ", damage)
 				area.get_parent().enemy_take_damage(damage)
-				print("The enenmy takes damage")
 	if not is_attacking:
 		if is_on_floor():
 			if direction == 0 and inv.slots[0].item == KNIFE: # Verify if 

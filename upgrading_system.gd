@@ -21,6 +21,7 @@ var player = null
 var selected_craft: Craft
 var selected_rect: Rect2
 var is_open = false
+
 func _ready():
 	player = get_tree().get_first_node_in_group("player")
 	free_slots()
@@ -95,10 +96,11 @@ func finished_crafting(item : Craft, node : Panel):
 		inv_ui.add_item(item.product, item.product_amount)
 	node.queue_free()
 	print(item.name +" added.")
-"""
+
 func open():
 	visible = true
+	is_open = true
 
 func close():
 	visible = false
-"""
+	is_open = false
