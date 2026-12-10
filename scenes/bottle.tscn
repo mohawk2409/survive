@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bcoo586exuqeo"]
+
+[ext_resource type="Script" uid="uid://0okd4tg7ansk" path="res://scripts/bottle.gd" id="1_qr18b"]
+[ext_resource type="Script" uid="uid://bvfexcx5v7txe" path="res://inventory/inventory_item.gd" id="2_mxwgf"]
+[ext_resource type="Resource" uid="uid://euq33tito8a7" path="res://inventory/gun.tres" id="3_137t8"]
+[ext_resource type="Texture2D" uid="uid://dtdncmd6dus80" path="res://assets/sprites/world_tileset.png" id="5_htqtx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a6vb0"]
+size = Vector2(13.75, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w02o5"]
+atlas = ExtResource("5_htqtx")
+region = Rect2(16, 112, 16, 16)
+
+[node name="bottle" type="StaticBody2D" unique_id=972958003]
+scale = Vector2(1.6, 1.6)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_qr18b")
+items = Dictionary[ExtResource("2_mxwgf"), int]({
+ExtResource("3_137t8"): 1
+})
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1690180704]
+position = Vector2(0.125, 0)
+shape = SubResource("RectangleShape2D_a6vb0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=936127237]
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_w02o5")
+region_rect = Rect2(0, 96, 32, 32)
+
+[node name="ItemStart" type="Marker2D" parent="." unique_id=2082261616]
+position = Vector2(0, -2)
+
+[node name="ItemEnd" type="Marker2D" parent="." unique_id=459724183]
+position = Vector2(0, -14)

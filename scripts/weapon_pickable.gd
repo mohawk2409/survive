@@ -16,6 +16,7 @@ func _on_interactable_area_body_entered(body: Node2D) -> void:
 		#player.set_damage(item.damage)
 		player.setww(true)
 		print("item damage : ", item.damage)
+		
 		print("The new value of damage is ", player.damage)
 	queue_free()
 	

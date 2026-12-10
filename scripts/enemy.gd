@@ -39,13 +39,6 @@ func set_direction(new_direction: int) -> void:
 	animated_sprite_2d.flip_h = (direction == 1)
 	# Valeur absolue calculée à partir de la direction, jamais "= -position"
 	collision_shape_2d_killing_zone.position = Vector2(KILLZONE_OFFSET.x * direction, KILLZONE_OFFSET.y)
-"""
-func _on_killingzone_body_entered(body: Node2D) -> void:
-	if body.name == "Player":
-		print("here")
-		queue_free()
-		game.handle_coins(3)
-"""
 func enemy_take_damage(amount: int) -> void:
 	print("amount: ", amount)
 	health -= amount

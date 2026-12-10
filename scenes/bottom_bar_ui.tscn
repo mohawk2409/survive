@@ -6,6 +6,7 @@
 [node name="bottom_inv_ui" type="Control" unique_id=879348506]
 custom_minimum_size = Vector2(90, 20)
 layout_mode = 3
+anchors_preset = 0
 offset_right = 90.0
 offset_bottom = 25.0
 grow_horizontal = 2
@@ -42,6 +43,7 @@ grow_vertical = 2
 columns = 8
 
 [node name="Inv_UI_slot" parent="NinePatchRect/GridContainer" unique_id=425873560 instance=ExtResource("2_8e8qy")]
+modulate = Color(1, 0.4210115, 0.5453828, 1)
 layout_mode = 2
 
 [node name="Inv_UI_slot2" parent="NinePatchRect/GridContainer" unique_id=854105356 instance=ExtResource("2_8e8qy")]

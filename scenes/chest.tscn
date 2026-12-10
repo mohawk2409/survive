@@ -96,7 +96,7 @@ _data = {
 &"opening": SubResource("Animation_sy5e1")
 }
 
-[node name="StaticBody2D" type="StaticBody2D" unique_id=972958003]
+[node name="chest" type="StaticBody2D" unique_id=972958003]
 z_index = 1
 collision_layer = 2
 collision_mask = 0

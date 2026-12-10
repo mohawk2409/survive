@@ -82,16 +82,16 @@ func use_items_needed(items_needed : Dictionary):
 
 func update_damage(player):
 	if was_weapon:
-		player.damage -= was_weapon_dmg
+		#player.damage -= was_weapon_dmg
+		player.set_damage(-was_weapon_dmg)
 		was_weapon = false
 	if player.inv.slots[0].item is Weapon or player.inv.slots[0].item is BowWeapon:
-		player.damage += player.inv.slots[0].item.damage
+		#player.damage += player.inv.slots[0].item.damage
+		player.set_damage(player.inv.slots[0].item.damage)
 		was_weapon_dmg = player.inv.slots[0].item.damage
 		was_weapon = true
-	#else:
-	#	player.damage -= was_weapon_dmg
-		
-	print("The new value of damage is ", player.damage)
+	#player.set_damage()
+	print("The new value of damage ", player.damage)
 
 
 func check_items_needed(items_needed : Dictionary):

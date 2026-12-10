@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://iu5mhmnsh2fi"]
+
+[ext_resource type="Script" uid="uid://nahproifxjfy" path="res://scripts/damage_ui.gd" id="1_823tg"]
+[ext_resource type="Texture2D" uid="uid://cax6wa4xpbree" path="res://assets/sprites/sword.png" id="2_y5wxv"]
+
+[node name="damage" type="Control" unique_id=1289122714]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_823tg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1697390189]
+rotation = 0.70185083
+texture = ExtResource("2_y5wxv")
+
+[node name="Label" type="Label" parent="." unique_id=1128464699]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -9.0
+offset_right = 48.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 11
+text = "1
+"

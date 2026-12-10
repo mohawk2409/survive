@@ -6,6 +6,7 @@ const AttackingZone = preload("uid://gtxy6x64q3b")
 const PIPE = preload("uid://dsoqmpolunhj7")
 const BOW = preload("uid://cr0bn43p8iyku")
 const ARROW = preload("uid://b6b7c3mpysrfp")
+const BULLET = preload("uid://br8ginhq2ev8d")
 var weapon = null
 @onready var colorRect : ColorRect = $"../ColorRect"
 #const knife = preload("res://inventory/knife.res")
@@ -22,15 +23,16 @@ var max_health: int = 3
 var zero_gravity = false
 var is_attacking = false
 @onready var inv_ui: Control = $"../CanvasLayer/Control"
+@onready var damage_ui: Control = $"../CanvasLayer/Control/damage"
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 func _enter_tree():
 	add_to_group("player")
-		
+
 func _ready():
 	_enter_tree()
 	animated_sprite_2d.animation_finished.connect(_on_animation_finished)
-	
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -39,8 +41,8 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-	
-	
+
+
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("move_left", "move_right")		
@@ -57,6 +59,12 @@ func _physics_process(delta: float) -> void:
 			animated_sprite_2d.play("attack_knife")
 		elif inv.slots[0].item == GUN:
 			animated_sprite_2d.play("attack_gun")
+			if inv.count_item(BULLET) > 0:
+				animated_sprite_2d.play("attack_gun")
+				BULLET.attack(self, BULLET, inv.count_item(BULLET))
+			else:
+				print("No arrows")
+				is_attacking = false   # nothing played, so don't stay stuck
 		elif inv.slots[0].item == PIPE:
 			animated_sprite_2d.play("attack_pipe")
 		elif inv.slots[0].item == BOW:
@@ -97,7 +105,7 @@ func _physics_process(delta: float) -> void:
 		or Input.is_action_just_pressed("jump")
 	):
 		is_attacking = false	
-	
+
 	if direction:
 		velocity.x = direction * speed*upgradeSpeed*0.75
 	else:
@@ -117,11 +125,13 @@ func get_health():
 
 func set_damage(value: int):
 	damage += value
+	print(damage_ui)
+	damage_ui.update_damage(value)
 	print("The new value of damage is ", damage)
-
 
 func setww(value: bool) -> void:
 	inv_ui.setww(value)
+
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):
 		print("Enemy hit: ", body.name)
@@ -133,6 +143,6 @@ func take_damage(value: int):
 	print(health)
 	if health == 0:
 		get_tree().call_deferred("reload_current_scene")
-		
+
 func upgrade_speed():
 	upgradeSpeed += 0.2
