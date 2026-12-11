@@ -9,6 +9,7 @@ const ARROW = preload("uid://b6b7c3mpysrfp")
 const BULLET = preload("uid://br8ginhq2ev8d")
 const LIFE_POTION = preload("uid://dw0r06xno11gv")
 var weapon = null
+@onready var timer: Timer = $Timer
 @onready var colorRect : ColorRect = $"../ColorRect"
 var speed = 300 #200.0 
 var upgradeSpeed = 1
@@ -85,6 +86,7 @@ func _physics_process(delta: float) -> void:
 			if health < max_health:
 				inv.remove_item(LIFE_POTION,1)
 				health += 1
+				heal_taken()
 	if not is_attacking:
 		if is_on_floor():
 			if direction == 0 and inv.slots[0].item == KNIFE: # Verify if 
@@ -149,3 +151,11 @@ func take_damage(value: int):
 
 func upgrade_speed():
 	upgradeSpeed += 0.2
+
+func heal_taken():
+	modulate = Color(0,1,0,0.8)
+	timer.start()
+
+
+func _on_timer_timeout() -> void:
+	modulate = Color(1,1,1,1)

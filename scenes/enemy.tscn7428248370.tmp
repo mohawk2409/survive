@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://by7we5eb5m8op"]
+
+[ext_resource type="Script" uid="uid://dudufs56e3v8n" path="res://scripts/enemy.gd" id="1_4ra3w"]
+[ext_resource type="Resource" uid="uid://c6wq6dtpgnd0" path="res://inventory/lizard.tres" id="2_c4w8v"]
+[ext_resource type="PackedScene" uid="uid://b4f18ge3x0ddx" path="res://scenes/killzone.tscn" id="2_md0e3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hsxpc"]
+animations = []
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(15, 6.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a6vb0"]
+size = Vector2(39, 30)
+
+[node name="Enemy" type="Node2D" unique_id=1051677265 groups=["enemies"]]
+script = ExtResource("1_4ra3w")
+enemy = ExtResource("2_c4w8v")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1048380111]
+scale = Vector2(0.5625, 0.5625)
+sprite_frames = SubResource("SpriteFrames_hsxpc")
+animation = &""
+flip_h = true
+
+[node name="killzone" parent="." unique_id=210200790 instance=ExtResource("2_md0e3")]
+z_index = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=723078942]
+z_index = 1
+position = Vector2(-0.5, 8)
+shape = SubResource("RectangleShape2D_g2els")
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=1293275727]
+target_position = Vector2(17, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1701729945]
+target_position = Vector2(-16, 0)
+
+[node name="RayCastDownLeft" type="RayCast2D" parent="." unique_id=1549990672]
+position = Vector2(-15, 0)
+target_position = Vector2(0, 17)
+
+[node name="RayCastDownRight" type="RayCast2D" parent="." unique_id=1590921535]
+position = Vector2(15, 0)
+target_position = Vector2(0, 17)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1903713997 groups=["enemy_hurtbox"]]
+
+[node name="Hurtbox" type="CollisionShape2D" parent="Area2D" unique_id=296235518]
+position = Vector2(1, -4)
+shape = SubResource("RectangleShape2D_a6vb0")
+
+[node name="Timer" type="Timer" parent="." unique_id=1669089345]
+
+[connection signal="body_entered" from="killzone" to="." method="_on_killzone_body_entered"]

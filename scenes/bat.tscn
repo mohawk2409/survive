@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://eannpl2lr0g5"]
+
+[ext_resource type="Script" uid="uid://dudufs56e3v8n" path="res://scripts/enemy.gd" id="1_ss3tx"]
+[ext_resource type="Resource" uid="uid://cnavmbtmw1qga" path="res://inventory/bat.tres" id="2_lv0ya"]
+[ext_resource type="PackedScene" uid="uid://b4f18ge3x0ddx" path="res://scenes/killzone.tscn" id="3_48wkk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a6vb0"]
+animations = []
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_48wkk"]
+radius = 7.071068
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cnldk"]
+size = Vector2(19.6875, 21)
+
+[node name="bat" type="Node2D" unique_id=328748986 groups=["enemies"]]
+script = ExtResource("1_ss3tx")
+enemy = ExtResource("2_lv0ya")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=699209027]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_a6vb0")
+animation = &""
+
+[node name="killzone" parent="." unique_id=210200790 instance=ExtResource("3_48wkk")]
+z_index = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=833184620]
+z_index = 1
+position = Vector2(1, -2)
+shape = SubResource("CircleShape2D_48wkk")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1178097992 groups=["enemy_hurtbox"]]
+
+[node name="Hurtbox" type="CollisionShape2D" parent="Area2D" unique_id=1730989871]
+position = Vector2(0.84375, -4)
+shape = SubResource("RectangleShape2D_cnldk")
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=2038027133]
+target_position = Vector2(11, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1769775617]
+target_position = Vector2(-9, 0)
+
+[node name="Timer" type="Timer" parent="." unique_id=2134727055]
+
+[connection signal="body_entered" from="killzone" to="." method="_on_killzone_body_entered"]

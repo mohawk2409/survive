@@ -792,6 +792,10 @@ script = ExtResource("18_fulsm")
 position = Vector2(1, -16)
 shape = SubResource("RectangleShape2D_hsxpc")
 
+[node name="Timer" type="Timer" parent="." unique_id=575374870]
+wait_time = 0.2
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="interaction" to="interaction" method="_on_body_entered"]
 [connection signal="body_exited" from="interaction" to="interaction" method="_on_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

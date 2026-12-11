@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="Enemy_class" format=3 uid="uid://cnavmbtmw1qga"]
+
+[ext_resource type="Script" uid="uid://dohxtteeaheeu" path="res://enemy_class.gd" id="1_d0nhw"]
+[ext_resource type="Texture2D" uid="uid://b1xqf8e41yq0i" path="res://assets/sprites/32x32-bat-sprite.png" id="2_vrr2w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_di1ah"]
+atlas = ExtResource("2_vrr2w")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rg721"]
+atlas = ExtResource("2_vrr2w")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhgsm"]
+atlas = ExtResource("2_vrr2w")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhsx6"]
+atlas = ExtResource("2_vrr2w")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucbdr"]
+atlas = ExtResource("2_vrr2w")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqupk"]
+atlas = ExtResource("2_vrr2w")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4ra3w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_di1ah")
+}],
+"loop": 1,
+"name": &"dying",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rg721")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhgsm")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhsx6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ucbdr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqupk")
+}],
+"loop": 1,
+"name": &"moving",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("1_d0nhw")
+damage = 2
+name = "Bat"
+sprite_frames = SubResource("SpriteFrames_4ra3w")
+metadata/_custom_type_script = "uid://dohxtteeaheeu"

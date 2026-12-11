@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://ft6bl0fly4a3" path="res://scenes/items/potion.tscn" id="8_nepv3"]
 [ext_resource type="PackedScene" uid="uid://pv6brclxefg3" path="res://scenes/scores.tscn" id="9_0tnpc"]
 [ext_resource type="Script" uid="uid://b8l8l28vp16id" path="res://scripts/inventory/inv_ui.gd" id="9_5newe"]
+[ext_resource type="PackedScene" uid="uid://eannpl2lr0g5" path="res://scenes/bat.tscn" id="9_7025r"]
 [ext_resource type="PackedScene" uid="uid://dpuufdfmb5n1t" path="res://scenes/chest/chest.tscn" id="9_qnb83"]
 [ext_resource type="PackedScene" uid="uid://n61kjt0wc4vv" path="res://scenes/inv_ui.tscn" id="11_1kice"]
 [ext_resource type="PackedScene" uid="uid://cg1nb8x6av67s" path="res://scenes/construction/forgery_shop.tscn" id="11_ir15t"]
@@ -337,6 +338,8 @@ position = Vector2(5, 46)
 
 [node name="Enemies" type="Node" parent="." unique_id=1974644516]
 
+[node name="bat" parent="Enemies" unique_id=328748986 instance=ExtResource("9_7025r")]
+
 [node name="Enemy" parent="Enemies" unique_id=419548373 instance=ExtResource("6_p57ef")]
 position = Vector2(505, -44)
 
@@ -537,10 +540,10 @@ script = ExtResource("6_dinhu")
 modulate = Color(1, 1, 1, 0)
 z_index = 1
 custom_minimum_size = Vector2(2000, 350)
-offset_left = -677.0
-offset_top = 157.0
-offset_right = 1323.0
-offset_bottom = 560.0
+offset_left = -738.0
+offset_top = -168.0
+offset_right = 1262.0
+offset_bottom = 235.0
 mouse_filter = 2
 color = Color(1, 0, 0, 1)
 script = ExtResource("30_sgl2t")

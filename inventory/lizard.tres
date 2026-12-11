@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="Enemy_class" format=3 uid="uid://c6wq6dtpgnd0"]
+
+[ext_resource type="Script" uid="uid://dohxtteeaheeu" path="res://enemy_class.gd" id="1_e74fq"]
+[ext_resource type="Texture2D" uid="uid://dhgi23jppdhv2" path="res://assets/sprites/spiky-lizard-creature-walking-forward-bb19-spritesheet.png" id="2_dd3qs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e74fq"]
+atlas = ExtResource("2_dd3qs")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dd3qs"]
+atlas = ExtResource("2_dd3qs")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p83wd"]
+atlas = ExtResource("2_dd3qs")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7w5lg"]
+atlas = ExtResource("2_dd3qs")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dif3x"]
+atlas = ExtResource("2_dd3qs")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_587ra"]
+atlas = ExtResource("2_dd3qs")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxsej"]
+atlas = ExtResource("2_dd3qs")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnwx4"]
+atlas = ExtResource("2_dd3qs")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xwavj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e74fq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dd3qs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p83wd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7w5lg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dif3x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_587ra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxsej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xnwx4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("1_e74fq")
+name = "Lizard"
+sprite_frames = SubResource("SpriteFrames_xwavj")
+metadata/_custom_type_script = "uid://dohxtteeaheeu"
