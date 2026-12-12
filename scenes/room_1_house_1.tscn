@@ -41,7 +41,7 @@ position_smoothing_enabled = true
 script = ExtResource("6_o7mrf")
 
 [node name="HouseInterior" parent="." unique_id=2011513643 instance=ExtResource("5_no6r0")]
-position = Vector2(0, -300)
+position = Vector2(2, -296)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=586648609]
 modulate = Color(1, 1, 1, 0)

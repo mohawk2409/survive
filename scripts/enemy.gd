@@ -7,6 +7,7 @@ var direction: Vector2 = Vector2(1,1)
 @onready var node_2d: Node2D = $"."
 const KILLZONE_OFFSET = Vector2(7,1)
 var player = null
+var health: int
 var bat_range: int = 50
 var spawn_point = null
 var just_entered: bool = false
@@ -17,8 +18,10 @@ var ray_cast_down_left = null
 var ray_cast_down_right = null
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 func _ready():
+	health = enemy.health
 	player = get_tree().get_first_node_in_group("player")
 	set_direction(direction[0])
+	bat_range = enemy.move_range
 	animated_sprite_2d.sprite_frames = enemy.sprite_frames
 	if enemy.name == "Bat":
 		animated_sprite_2d.play("idle")
@@ -42,26 +45,27 @@ func _physics_process(delta: float) -> void:
 				set_direction(1)
 		position.x += SPEED * delta * direction[0]
 	if enemy.name == "Bat":
-		if player.position.distance_to(spawn_point) < bat_range: 
+		var step := SPEED * delta          # distance the bat can fly this frame
+		if player.position.distance_to(spawn_point) < bat_range:
 			just_entered = true
 		if position.distance_to(spawn_point) > bat_range or just_entered == false: #go back to the spawn point
 			just_entered = false
+			if position.distance_to(spawn_point) <= step:
+				# closer than one step: land exactly on the spot and stop,
+				# instead of jumping over it back and forth every frame
+				position = spawn_point
+				rotation = 0
+				animated_sprite_2d.flip_v = false
+				return
 			direction = (spawn_point - position).normalized()
-			position += SPEED * delta * direction
+			position += step * direction
 			look_at(spawn_point)
 		elif just_entered: #Be closer to the player
 			direction = (player.position - position).normalized()
-			position += SPEED * delta * direction
+			position += step * direction
 			look_at(player.position)
-		if abs(position - spawn_point) < Vector2(1e-1,1e-1):
-			animated_sprite_2d.flip_h = false
-			animated_sprite_2d.flip_v = false
-		elif direction[0] < 0:
-			animated_sprite_2d.flip_h = false
-			animated_sprite_2d.flip_v = true
-		else:
-			animated_sprite_2d.flip_h = false
-			animated_sprite_2d.flip_v = false
+		animated_sprite_2d.flip_h = false
+		animated_sprite_2d.flip_v = direction.x < 0   # keep it upright when it flies to the left	
 
 func set_direction(new_direction: int) -> void:
 	direction[0] = new_direction
@@ -69,7 +73,7 @@ func set_direction(new_direction: int) -> void:
 	# Valeur absolue calculée à partir de la direction, jamais "= -position"
 func enemy_take_damage(amount: int) -> void:
 	print("amount: ", amount)
-	enemy.health -= amount
+	health -= amount
 	queue_redraw()
 	print("health: ", enemy.health)
 	if enemy.health <= 0:

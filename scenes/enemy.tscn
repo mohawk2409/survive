@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://by7we5eb5m8op"]
 
-[ext_resource type="Script" uid="uid://dudufs56e3v8n" path="res://scripts/enemy.gd" id="1_4ra3w"]
+[ext_resource type="Script" uid="uid://cusdcyrx5jtdg" path="res://scripts/Lizard.gd" id="1_md0e3"]
 [ext_resource type="Resource" uid="uid://c6wq6dtpgnd0" path="res://inventory/lizard.tres" id="2_c4w8v"]
 [ext_resource type="PackedScene" uid="uid://b4f18ge3x0ddx" path="res://scenes/killzone.tscn" id="2_md0e3"]
 
@@ -13,8 +13,8 @@ size = Vector2(15, 6.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a6vb0"]
 size = Vector2(39, 30)
 
-[node name="Enemy" type="Node2D" unique_id=1051677265 groups=["enemies"]]
-script = ExtResource("1_4ra3w")
+[node name="lizard" type="Node2D" unique_id=1051677265 groups=["enemies"]]
+script = ExtResource("1_md0e3")
 enemy = ExtResource("2_c4w8v")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1048380111]
