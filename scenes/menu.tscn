@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://tvub00lekwr3"]
+
+[ext_resource type="Script" uid="uid://dwi56d11wmbrs" path="res://scripts/menu.gd" id="1_con2f"]
+[ext_resource type="Texture2D" uid="uid://cm0nafk4iebwg" path="res://assets/menu/menu.png" id="1_vjb58"]
+[ext_resource type="FontFile" uid="uid://c4ospck7hc0v7" path="res://assets/fonts/pixelsix14.ttf" id="2_con2f"]
+[ext_resource type="FontFile" uid="uid://d3vqojppnax24" path="res://assets/fonts/pixelsix00.ttf" id="4_mhnvy"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a6vb0"]
+texture = ExtResource("1_vjb58")
+modulate_color = Color(0.4392157, 0.4392157, 0.4392157, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqeox"]
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vjb58"]
+bg_color = Color(0.32941177, 0.32941177, 0.32941177, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Control" type="Control" unique_id=1514063988]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_con2f")
+
+[node name="Panel" type="Panel" parent="." unique_id=1749641966]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_a6vb0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=853590716]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.5
+offset_top = -47.75
+offset_right = 73.5
+offset_bottom = 47.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=2073182450]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_con2f")
+text = "FIND THEM"
+horizontal_alignment = 1
+
+[node name="start_button" type="Button" parent="VBoxContainer" unique_id=1361219422]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("4_mhnvy")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_yqeox")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vjb58")
+text = "Start game"
+
+[node name="options_button" type="Button" parent="VBoxContainer" unique_id=2099317709]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("4_mhnvy")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_yqeox")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vjb58")
+text = "Options"
+
+[node name="exit_button" type="Button" parent="VBoxContainer" unique_id=242109680]
+custom_minimum_size = Vector2(0, 25)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("4_mhnvy")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_yqeox")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vjb58")
+text = "Exit
+"
+
+[connection signal="pressed" from="VBoxContainer/start_button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/options_button" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/exit_button" to="." method="_on_exit_button_pressed"]

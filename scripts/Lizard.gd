@@ -44,7 +44,7 @@ func enemy_take_damage(amount: int) -> void:
 	health -= amount
 	queue_redraw()
 	print("health: ", enemy.health)
-	if enemy.health <= 0:
+	if health <= 0:
 		print("The enemy is dead")
 		GameState.mark_removed(self)
 		queue_free()

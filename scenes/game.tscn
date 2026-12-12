@@ -512,7 +512,7 @@ z_index = 1
 position = Vector2(-152, 46)
 shape = SubResource("RectangleShape2D_twgab")
 
-[node name="Marker2D" type="Marker2D" parent="for_changing" unique_id=939434905]
+[node name="Spawn" type="Marker2D" parent="for_changing" unique_id=939434905]
 position = Vector2(-152, 61)
 
 [node name="bullet2" parent="." unique_id=1954073567 instance=ExtResource("32_twgab")]

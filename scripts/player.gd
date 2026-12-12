@@ -147,7 +147,9 @@ func take_damage(value: int):
 	health -= 1
 	print(health)
 	if health == 0:
-		get_tree().call_deferred("reload_current_scene")
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/died_menu.tscn")
+		#get_tree().call_deferred("reload_current_scene")
+		
 
 func upgrade_speed():
 	upgradeSpeed += 0.2

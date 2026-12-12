@@ -22,6 +22,7 @@ offset_right = 52.0
 offset_bottom = -13.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=954502931]
+visible = false
 position = Vector2(-18.875, 31)
 shape = SubResource("RectangleShape2D_a6vb0")
 

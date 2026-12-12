@@ -1,0 +1,38 @@
+[gd_scene format=4 uid="uid://cmmt4ebp84nnr"]
+
+[ext_resource type="TileSet" uid="uid://bjjn3uiwfm128" path="res://assets/sprites/house_interior/house_interior_tileset.tres" id="1_esics"]
+[ext_resource type="Texture2D" uid="uid://w85nibdbg6sb" path="res://assets/sprites/house_interior/fridge.png" id="2_akn1p"]
+[ext_resource type="Texture2D" uid="uid://c53y4rxdpckcd" path="res://assets/sprites/house_interior/lamp.png" id="4_a3nt1"]
+[ext_resource type="Texture2D" uid="uid://drp4q8ryhpdcb" path="res://assets/sprites/house_interior/cobweb.png" id="5_03b22"]
+[ext_resource type="Texture2D" uid="uid://d1c24nrmwv1gq" path="res://assets/sprites/house_interior/mirror.png" id="6_1yhri"]
+[ext_resource type="PackedScene" uid="uid://b7bg4lldl4e4m" path="res://scenes/chest/trunk.tscn" id="6_esics"]
+
+[node name="adding_room" type="Node2D" unique_id=996457961]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=433028768]
+z_index = 1
+tile_map_data = PackedByteArray("AAAEAPr/AAACAAEAAAADAPr/AAACAAEAAAACAPr/AAACAAEAAAAAAPr/AAACAAEAAAD///r/AAACAAEAAAD+//r/AAACAAEAAAD9//r/AAACAAEAAAD8//r/AAACAAEAAAD7//r/AAACAAEAAAD8//3/AAAHAAAAAAD9//3/AAAHAAAAAAD+//3/AAAEAAIAAAD///3/AAAHAAAAAAAAAP3/AAAHAAAAAAABAP3/AAAHAAAAAAACAP3/AAAHAAAAAAADAP3/AAAHAAAAAAADAP7/AAAHAAAAAAACAP7/AAAEAAIAAAABAP7/AAAHAAAAAAAAAP7/AAAHAAAAAAD///7/AAAEAAIAAAD+//7/AAAHAAAAAAD9//7/AAAHAAAAAAD8//7/AAAEAAIAAAABAPr/AAACAAEAAAACAPz/AAAEAAIAAAABAPz/AAAEAAIAAAD+//v/AAAHAAAAAAADAPv/AAAEAAIAAAD8//z/AAAEAAIAAAADAPz/AAAHAAAAAAACAPv/AAAHAAAAAAABAPv/AAAHAAAAAAAAAPv/AAAHAAAAAAAAAPz/AAAHAAAAAAD///z/AAAHAAAAAAD///v/AAAHAAAAAAD+//z/AAAHAAAAAAD9//z/AAAHAAAAAAD9//v/AAAHAAAAAAD8//v/AAAHAAAAAAD7//3/AAAEAAIAAAD7//7/AAAHAAAAAAD7//z/AAAHAAAAAAD7//v/AAAHAAAAAAD6//r/AAACAAEAAAD6//v/AAACAAEAAAD6//z/AAACAAEAAAD6//3/AAACAAEAAAD6//7/AAACAAEAAAAFAPr/AAACAAEAAAAFAPv/AAACAAEAAAAFAPz/AAACAAEAAAAFAP3/AAACAAEAAAAFAP7/AAACAAEAAAAEAP7/AAAEAAIAAAAEAPv/AAAHAAAAAAAEAPz/AAAHAAAAAAAEAP3/AAAHAAAAAAD6////AAAHAAEAAAD7////AAAAAAEAAAD8////AAAAAAEAAAACAP//AAAAAAEAAAADAP//AAAAAAEAAAAEAP//AAAAAAEAAAAFAP//AAACAAEAAAABAP//AAAGAAEAAAA=")
+tile_set = ExtResource("1_esics")
+
+[node name="Fridge" type="Sprite2D" parent="." unique_id=1854254686]
+z_index = 1
+position = Vector2(69, -35)
+texture = ExtResource("2_akn1p")
+
+[node name="Lamp" type="Sprite2D" parent="." unique_id=1164928191]
+z_index = 1
+position = Vector2(13, -69)
+texture = ExtResource("4_a3nt1")
+
+[node name="Cobweb" type="Sprite2D" parent="." unique_id=512086813]
+z_index = 1
+position = Vector2(-74, -74)
+texture = ExtResource("5_03b22")
+
+[node name="Mirror" type="Sprite2D" parent="." unique_id=907013702]
+z_index = 1
+position = Vector2(-40, -54)
+texture = ExtResource("6_1yhri")
+
+[node name="chest" parent="." unique_id=972958003 instance=ExtResource("6_esics")]
+position = Vector2(-61, -23)

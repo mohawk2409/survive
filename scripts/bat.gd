@@ -8,7 +8,7 @@ var direction: Vector2 = Vector2(1,1)
 const KILLZONE_OFFSET = Vector2(7,1)
 var player = null
 var health: int
-var bat_range: int = 50
+var bat_range: int 
 var spawn_point = null
 var just_entered: bool = false
 @onready var ray_cast_right: RayCast2D = $RayCastRight
@@ -24,29 +24,28 @@ func _ready():
 	bat_range = enemy.move_range
 	animated_sprite_2d.sprite_frames = enemy.sprite_frames
 	animated_sprite_2d.play("idle")
-	spawn_point = position
+	spawn_point = global_position
 
 	
 func _physics_process(delta: float) -> void:
 	var step := SPEED * delta          # distance the bat can fly this frame
-	if player.position.distance_to(spawn_point) < bat_range:
+	if player.global_position.distance_to(spawn_point) < bat_range:
 		just_entered = true
-	if position.distance_to(spawn_point) > bat_range or just_entered == false: #go back to the spawn point
+	if global_position.distance_to(spawn_point) > bat_range or just_entered == false: #go back to the spawn point
 		just_entered = false
-		if position.distance_to(spawn_point) <= step:
+		if global_position.distance_to(spawn_point) <= step:
 			# closer than one step: land exactly on the spot and stop,
 			# instead of jumping over it back and forth every frame
-			position = spawn_point
 			rotation = 0
 			animated_sprite_2d.flip_v = false
 			return
-		direction = (spawn_point - position).normalized()
-		position += step * direction
+		direction = (spawn_point - global_position).normalized()
+		global_position += step * direction
 		look_at(spawn_point)
 	elif just_entered: #Be closer to the player
-		direction = (player.position - position).normalized()
-		position += step * direction
-		look_at(player.position)
+		direction = (player.global_position - global_position).normalized()
+		global_position += step * direction
+		look_at(player.global_position)
 	animated_sprite_2d.flip_h = false
 	animated_sprite_2d.flip_v = direction.x < 0   # keep it upright when it flies to the left	
 
@@ -59,7 +58,7 @@ func enemy_take_damage(amount: int) -> void:
 	health -= amount
 	queue_redraw()
 	print("health: ", enemy.health)
-	if enemy.health <= 0:
+	if health <= 0:
 		GameState.mark_removed(self)
 		queue_free()
 		game.handle_coins(3)
