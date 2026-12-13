@@ -31,13 +31,15 @@ func update_slots():
 		slots[i].update(inv.slots[i])
 
 func _process(_delta):
-	if held_item.visible:
-		held_item.global_position = get_global_mouse_position() - held_item.size / 2
+	drop_items()
 	if Input.is_action_just_pressed("i"):
 		if is_open:
 			close()
 		else:
 			open()
+	if held_item:
+		if held_item.visible:
+			held_item.global_position = get_global_mouse_position() - held_item.size / 4
 func open():
 	$inv_ui.visible = true
 	is_open = true
@@ -107,3 +109,12 @@ func add_item(item: InvItem, amount: int = 1, is_not_stackable = false) -> void:
 func setww(value: bool) -> void:
 	was_weapon = true
 	update_damage(player)
+
+func drop_items():
+	if Input.is_action_just_pressed("drop"):
+		var index: int = get_slot_index_under_mouse()
+		inv.drop_items(index)
+"""		var slot = slots[index]
+		print(typeof(slot))
+		slot.item_visual.reparent(get_parent().get_parent().get_parent())
+		slot.item_visual.global_position = global_position + Vector2(50,0)"""

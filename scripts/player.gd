@@ -43,7 +43,6 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("move_left", "move_right")		
@@ -144,7 +143,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func take_damage(value: int):
 	print(health, " here ?")
 	colorRect.damage_taken()
-	health -= 1
+	health -= value
 	print(health)
 	if health == 0:
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/died_menu.tscn")

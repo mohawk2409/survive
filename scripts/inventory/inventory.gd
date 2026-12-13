@@ -42,3 +42,8 @@ func count_item(item: InvItem):
 		if s.item == item:
 			total += s.amount
 	return total
+	
+func drop_items(index: int):
+	var item = slots[index].item
+	print("name :", item.name)
+	print("items dropped")
