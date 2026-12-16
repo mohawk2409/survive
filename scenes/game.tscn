@@ -542,7 +542,7 @@ limit_bottom = 121
 position_smoothing_enabled = true
 script = ExtResource("6_dinhu")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1697656074]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1697656074 groups=["damage_flash"]]
 modulate = Color(1, 1, 1, 0)
 z_index = 1
 custom_minimum_size = Vector2(2000, 350)

@@ -6,7 +6,7 @@ class_name InventoryUI
 @onready var slots: Array = bottom_slots + inv_slots   # index 0–7 = bar, 8–19 = bag
 @onready var held_item: TextureRect = $HeldItem
 const ARROW = preload("uid://b6b7c3mpysrfp")
-
+const BOW = preload("uid://cr0bn43p8iyku")
 var rng = RandomNumberGenerator.new()
 
 var was_weapon: bool = false
@@ -32,8 +32,15 @@ func _ready():
 func update_slots():
 	for i in range(min(inv.slots.size(), slots.size())):
 		slots[i].update(inv.slots[i])
+	if player.inv.slots[0].item is Weapon:
+		player.set_damage(player.inv.slots[0].item.damage)
+	elif player.inv.slots[0].item is InvItem:
+		player.set_damage(1)
+	else:
+		player.set_damage(1)
 
 func _process(_delta):
+	#update_damage(player)
 	if Input.is_action_just_pressed("drop"):
 		drop_item()
 	if Input.is_action_just_pressed("i"):
@@ -86,18 +93,14 @@ func use_items_needed(items_needed : Dictionary):
 		inv.remove_item(item, items_needed[item])
 
 func update_damage(player):
-	if was_weapon:
-		#player.damage -= was_weapon_dmg
-		player.set_damage(-was_weapon_dmg)
-		was_weapon = false
 	if player.inv.slots[0].item is Weapon or player.inv.slots[0].item is BowWeapon:
-		#player.damage += player.inv.slots[0].item.damage
-		if player.inv.find(ARROW):
-			player.set_damage(ARROW.damage)
-		was_weapon_dmg = player.inv.slots[0].item.damage
-		was_weapon = true
-	#player.set_damage()
-	print("The new value of damage ", player.damage)
+		if player.inv.slots[0].item == BOW:
+			if player.inv.find(ARROW):
+				player.set_damage(ARROW.damage)
+			else:
+				player.set_damage(player.inv.slots[0].item.damage)
+		else:
+			player.set_damage(player.inv.slots[0].item.damage)
 
 
 func check_items_needed(items_needed : Dictionary):

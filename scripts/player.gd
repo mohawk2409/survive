@@ -129,9 +129,7 @@ func get_health():
 
 func set_damage(value: int):
 	damage = value
-	print(damage_ui)
 	damage_ui.update_damage(value)
-	print("The new value of damage is ", damage)
 
 func setww(value: bool) -> void:
 	inv_ui.setww(value)
@@ -142,9 +140,10 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 func take_damage(value: int):
 	print(health, " here ?")
-	var colorRect = get_node_or_null("../ColorRect")
-	colorRect.damage_taken()
-	print(colorRect)
+	var colorRect = get_tree().get_first_node_in_group("damage_flash")
+	if colorRect:
+		colorRect.damage_taken()
+		print(colorRect)
 	health -= value
 	if health <= 0:
 		inv_ui.drop_items()

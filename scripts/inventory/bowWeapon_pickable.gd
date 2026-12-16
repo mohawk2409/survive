@@ -11,10 +11,11 @@ func _on_interactable_area_body_entered(body: Node2D) -> void:
 	player = body
 	player.collect(item, false)
 	index = player.inv.index(item)
+	"""
 	if index == 0:
 		player.set_damage(item.damage)
 		print("item damage : ", item.damage)
-		print("The new value of damage is ", player.damage)
+		print("The new value of damage is ", player.damage)"""
 	GameState.mark_removed(self)
 	queue_free()
 	

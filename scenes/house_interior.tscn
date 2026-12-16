@@ -353,7 +353,7 @@ position = Vector2(440, 8)
 [node name="adding_room" parent="." unique_id=996457961 instance=ExtResource("36_8div7")]
 position = Vector2(448, 0)
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=829657922]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=829657922 groups=["damage_flash"]]
 modulate = Color(1, 1, 1, 0)
 z_index = 1
 custom_minimum_size = Vector2(2000, 350)
