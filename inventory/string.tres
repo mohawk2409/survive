@@ -7,4 +7,5 @@
 script = ExtResource("1_s1xko")
 name = "string"
 texture = ExtResource("2_1qxm4")
+pickup_scene = "uid://5udngoict57y"
 metadata/_custom_type_script = "uid://bvfexcx5v7txe"

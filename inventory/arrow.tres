@@ -9,4 +9,5 @@ script = ExtResource("1_wgtgc")
 damage = 3
 name = "arrow"
 texture = ExtResource("3_gylhh")
+pickup_scene = "uid://cqfgwvkrkuqjc"
 metadata/_custom_type_script = "uid://xy25ttv7lsp"

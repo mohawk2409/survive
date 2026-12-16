@@ -25,6 +25,7 @@
 [ext_resource type="Resource" uid="uid://dsoqmpolunhj7" path="res://inventory/pipe.tres" id="16_02fa5"]
 [ext_resource type="Script" uid="uid://bnled3y5muf1w" path="res://scripts/for_changing.gd" id="16_nepv3"]
 [ext_resource type="PackedScene" uid="uid://bf30245ybc4js" path="res://scenes/items/pipe.tscn" id="16_sww3w"]
+[ext_resource type="PackedScene" uid="uid://byqi0lx58765g" path="res://scenes/pause_menu.tscn" id="17_m4url"]
 [ext_resource type="Resource" uid="uid://b6b7c3mpysrfp" path="res://inventory/arrow.tres" id="17_nepv3"]
 [ext_resource type="Resource" uid="uid://bl5k00xvgbq8f" path="res://inventory/string.tres" id="18_7025r"]
 [ext_resource type="PackedScene" uid="uid://cebpx1imfycsa" path="res://scenes/bottom_bar_ui.tscn" id="19_264po"]
@@ -38,6 +39,7 @@
 [ext_resource type="PackedScene" uid="uid://bcoo586exuqeo" path="res://scenes/chest/bottle.tscn" id="31_js0lu"]
 [ext_resource type="PackedScene" uid="uid://decvshecfpexi" path="res://scenes/items/bullet.tscn" id="32_twgab"]
 [ext_resource type="PackedScene" uid="uid://dnouyv0kxny5x" path="res://scenes/items/gun.tscn" id="33_02fa5"]
+[ext_resource type="PackedScene" uid="uid://c1janvvxy5fvg" path="res://scenes/items/bow.tscn" id="35_7025r"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_twgab"]
 texture = ExtResource("2_yqjtg")
@@ -275,7 +277,7 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_twgab"]
 size = Vector2(14.25, 31.5)
 
-[node name="Game" type="Node2D" unique_id=1945572486]
+[node name="Game" type="Node2D" unique_id=1945572486 groups=["Persist"]]
 script = ExtResource("1_u5sy4")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1844340181]
@@ -397,6 +399,11 @@ offset_bottom = 25.0
 scale = Vector2(1, 1)
 metadata/_edit_use_anchors_ = true
 
+[node name="Pause_menu" parent="CanvasLayer/Control" unique_id=1174800152 instance=ExtResource("17_m4url")]
+visible = false
+z_index = 1
+layout_mode = 1
+
 [node name="HeldItem" type="TextureRect" parent="CanvasLayer/Control" unique_id=333471770]
 visible = false
 custom_minimum_size = Vector2(16, 16)
@@ -428,6 +435,64 @@ offset_top = 34.0
 offset_right = -261.0
 offset_bottom = -112.0
 
+[node name="Items" type="Node" parent="." unique_id=2002720996]
+
+[node name="arrow3" parent="Items" unique_id=187957076 instance=ExtResource("20_bhx41")]
+position = Vector2(-20, -13)
+
+[node name="arrow4" parent="Items" unique_id=688982549 instance=ExtResource("20_bhx41")]
+position = Vector2(-24, 8)
+
+[node name="arrow5" parent="Items" unique_id=1958005861 instance=ExtResource("20_bhx41")]
+position = Vector2(-38, -3)
+
+[node name="arrow6" parent="Items" unique_id=1157587488 instance=ExtResource("20_bhx41")]
+position = Vector2(-25, -19)
+
+[node name="arrow2" parent="Items" unique_id=964081235 instance=ExtResource("20_bhx41")]
+position = Vector2(-50, -7)
+
+[node name="knife" parent="Items" unique_id=772353957 instance=ExtResource("20_bt5mj")]
+position = Vector2(-89, 56)
+
+[node name="string" parent="Items" unique_id=1303284624 instance=ExtResource("13_37s47")]
+position = Vector2(-105, 55)
+
+[node name="pipe" parent="Items" unique_id=1240520262 instance=ExtResource("16_sww3w")]
+position = Vector2(23, 54)
+
+[node name="arrow" parent="Items" unique_id=1794907075 instance=ExtResource("20_bhx41")]
+position = Vector2(-6, -24)
+
+[node name="rock" parent="Items" unique_id=589062886 instance=ExtResource("23_pl11u")]
+position = Vector2(65, 2)
+
+[node name="rock2" parent="Items" unique_id=850087415 instance=ExtResource("23_pl11u")]
+position = Vector2(41, 1)
+
+[node name="rock3" parent="Items" unique_id=1757102069 instance=ExtResource("23_pl11u")]
+position = Vector2(53, 3)
+
+[node name="bullet" parent="Items" unique_id=2066649692 instance=ExtResource("32_twgab")]
+position = Vector2(23, 21)
+
+[node name="gun" parent="Items" unique_id=167446583 instance=ExtResource("33_02fa5")]
+position = Vector2(24, 39)
+
+[node name="bow" parent="Items" unique_id=764209092 instance=ExtResource("35_7025r")]
+
+[node name="stick" parent="Items" unique_id=843114907 instance=ExtResource("21_e1j6l")]
+position = Vector2(-36, 55)
+
+[node name="stick2" parent="Items" unique_id=1643606584 instance=ExtResource("21_e1j6l")]
+position = Vector2(-14, 30)
+
+[node name="string2" parent="Items" unique_id=30145151 instance=ExtResource("13_37s47")]
+position = Vector2(-56, 51)
+
+[node name="bullet2" parent="Items" unique_id=1954073567 instance=ExtResource("32_twgab")]
+position = Vector2(24, 3)
+
 [node name="StaticBody2D" parent="." unique_id=972958003 instance=ExtResource("9_qnb83")]
 position = Vector2(54, -39)
 scale = Vector2(2, 2)
@@ -441,12 +506,6 @@ ExtResource("19_m4url"): 3
 [node name="crafting_building" parent="." unique_id=977264550 instance=ExtResource("11_ir15t")]
 position = Vector2(-338, 21)
 
-[node name="Area2D2" parent="." unique_id=1303284624 instance=ExtResource("13_37s47")]
-position = Vector2(-105, 55)
-
-[node name="pipe" parent="." unique_id=1240520262 instance=ExtResource("16_sww3w")]
-position = Vector2(23, 54)
-
 [node name="House" parent="." unique_id=1347396065 instance=ExtResource("11_kvpfn")]
 position = Vector2(-169, 3)
 
@@ -454,53 +513,8 @@ position = Vector2(-169, 3)
 position = Vector2(1066, -67)
 scale = Vector2(0.8, 0.8)
 
-[node name="arrow" parent="." unique_id=1794907075 instance=ExtResource("20_bhx41")]
-position = Vector2(-6, -24)
-
-[node name="arrow3" parent="." unique_id=187957076 instance=ExtResource("20_bhx41")]
-position = Vector2(-20, -13)
-
-[node name="arrow4" parent="." unique_id=688982549 instance=ExtResource("20_bhx41")]
-position = Vector2(-24, 8)
-
-[node name="arrow5" parent="." unique_id=1958005861 instance=ExtResource("20_bhx41")]
-position = Vector2(-38, -3)
-
-[node name="arrow6" parent="." unique_id=1157587488 instance=ExtResource("20_bhx41")]
-position = Vector2(-25, -19)
-
-[node name="arrow2" parent="." unique_id=964081235 instance=ExtResource("20_bhx41")]
-position = Vector2(-50, -7)
-
-[node name="Area2D" parent="." unique_id=843114907 instance=ExtResource("21_e1j6l")]
-position = Vector2(-36, 55)
-
-[node name="knife" parent="." unique_id=772353957 instance=ExtResource("20_bt5mj")]
-position = Vector2(-89, 56)
-
-[node name="Area2D4" parent="." unique_id=1643606584 instance=ExtResource("21_e1j6l")]
-position = Vector2(-14, 30)
-
-[node name="Area2D3" parent="." unique_id=30145151 instance=ExtResource("13_37s47")]
-position = Vector2(-56, 51)
-
-[node name="rock" parent="." unique_id=589062886 instance=ExtResource("23_pl11u")]
-position = Vector2(65, 2)
-
-[node name="rock2" parent="." unique_id=850087415 instance=ExtResource("23_pl11u")]
-position = Vector2(41, 1)
-
-[node name="rock3" parent="." unique_id=1757102069 instance=ExtResource("23_pl11u")]
-position = Vector2(53, 3)
-
 [node name="bottle" parent="." unique_id=362665906 instance=ExtResource("31_js0lu")]
 position = Vector2(535, -38)
-
-[node name="bullet" parent="." unique_id=2066649692 instance=ExtResource("32_twgab")]
-position = Vector2(23, 21)
-
-[node name="gun" parent="." unique_id=167446583 instance=ExtResource("33_02fa5")]
-position = Vector2(24, 39)
 
 [node name="for_changing" type="Area2D" parent="." unique_id=1988704556]
 position = Vector2(-1, 1)
@@ -514,9 +528,6 @@ shape = SubResource("RectangleShape2D_twgab")
 
 [node name="Spawn" type="Marker2D" parent="for_changing" unique_id=939434905]
 position = Vector2(-152, 61)
-
-[node name="bullet2" parent="." unique_id=1954073567 instance=ExtResource("32_twgab")]
-position = Vector2(24, 3)
 
 [node name="Player" parent="." unique_id=438201605 instance=ExtResource("1_uwrxv")]
 position = Vector2(45, 50)
@@ -535,10 +546,10 @@ script = ExtResource("6_dinhu")
 modulate = Color(1, 1, 1, 0)
 z_index = 1
 custom_minimum_size = Vector2(2000, 350)
-offset_left = -753.0
-offset_top = -183.0
-offset_right = 1247.0
-offset_bottom = 220.0
+offset_left = -736.0
+offset_top = -165.0
+offset_right = 1264.0
+offset_bottom = 238.0
 mouse_filter = 2
 color = Color(1, 0, 0, 1)
 script = ExtResource("30_sgl2t")

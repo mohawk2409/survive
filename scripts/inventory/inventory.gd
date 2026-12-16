@@ -42,8 +42,25 @@ func count_item(item: InvItem):
 		if s.item == item:
 			total += s.amount
 	return total
-	
-func drop_items(index: int):
-	var item = slots[index].item
-	print("name :", item.name)
-	print("items dropped")
+
+func remove_from_slot_index(index: int, amount: int = 1) -> void:
+	var s := slots[index]
+	s.amount -= amount
+	if s.amount <= 0:
+		s.item = null
+		s.amount = 0
+	update.emit()
+
+func remove_from_slot(slot: InvSlot, amount: int = 1) -> void:
+	var s := slot
+	s.amount -= amount
+	if s.amount <= 0:
+		s.item = null
+		s.amount = 0
+	update.emit()
+
+func find(item: InvItem):
+	for slot in slots:
+		if slot.item == item:
+			return true
+	return false

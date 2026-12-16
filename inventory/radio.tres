@@ -7,4 +7,5 @@
 script = ExtResource("1_jwx24")
 name = "radio"
 texture = ExtResource("2_aglpr")
+pickup_scene = "uid://ctagkoamy2ica"
 metadata/_custom_type_script = "uid://bvfexcx5v7txe"

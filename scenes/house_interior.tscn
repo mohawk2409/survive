@@ -36,11 +36,12 @@
 [ext_resource type="Resource" uid="uid://b6b7c3mpysrfp" path="res://inventory/arrow.tres" id="33_vb8ys"]
 [ext_resource type="PackedScene" uid="uid://cteptd0qwuld0" path="res://scenes/house/platform_house2.tscn" id="35_7s2qo"]
 [ext_resource type="PackedScene" uid="uid://cmmt4ebp84nnr" path="res://scenes/adding_room.tscn" id="36_8div7"]
+[ext_resource type="Script" uid="uid://buedppd8lys2n" path="res://scripts/color_rect.gd" id="37_rsja1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ot8lr"]
 size = Vector2(30, 36)
 
-[node name="HouseInterior" type="Node2D" unique_id=2011513643 groups=["house_interior"]]
+[node name="HouseInterior" type="Node2D" unique_id=2011513643 groups=["Persist", "house_interior"]]
 script = ExtResource("1_teuoy")
 
 [node name="Backdrop" type="Polygon2D" parent="." unique_id=1204863307]
@@ -352,5 +353,21 @@ position = Vector2(440, 8)
 [node name="adding_room" parent="." unique_id=996457961 instance=ExtResource("36_8div7")]
 position = Vector2(448, 0)
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=829657922]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+custom_minimum_size = Vector2(2000, 350)
+offset_left = -699.0
+offset_top = -157.0
+offset_right = 1301.0
+offset_bottom = 421.0
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+script = ExtResource("37_rsja1")
+
+[node name="Timer" type="Timer" parent="ColorRect" unique_id=1744738175]
+wait_time = 0.1
+
 [connection signal="body_entered" from="Exit" to="." method="_on_exit_body_entered"]
 [connection signal="body_exited" from="Exit" to="." method="_on_exit_body_exited"]
+[connection signal="timeout" from="ColorRect/Timer" to="ColorRect" method="_on_timer_timeout"]

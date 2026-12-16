@@ -7,5 +7,5 @@ func set_damage():
 	
 
 func update_damage(value: int):
-	damage += value
+	damage = value
 	label.text = str(damage)

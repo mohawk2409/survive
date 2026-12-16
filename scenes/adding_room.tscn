@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cmmt4ebp84nnr"]
 
+[ext_resource type="Script" uid="uid://bfthysbqs114p" path="res://scripts/adding_room.gd" id="1_akn1p"]
 [ext_resource type="TileSet" uid="uid://bjjn3uiwfm128" path="res://assets/sprites/house_interior/house_interior_tileset.tres" id="1_esics"]
 [ext_resource type="Texture2D" uid="uid://w85nibdbg6sb" path="res://assets/sprites/house_interior/fridge.png" id="2_akn1p"]
 [ext_resource type="Texture2D" uid="uid://c53y4rxdpckcd" path="res://assets/sprites/house_interior/lamp.png" id="4_a3nt1"]
@@ -7,7 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://d1c24nrmwv1gq" path="res://assets/sprites/house_interior/mirror.png" id="6_1yhri"]
 [ext_resource type="PackedScene" uid="uid://b7bg4lldl4e4m" path="res://scenes/chest/trunk.tscn" id="6_esics"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a6vb0"]
+
 [node name="adding_room" type="Node2D" unique_id=996457961]
+script = ExtResource("1_akn1p")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=433028768]
 z_index = 1
@@ -36,3 +40,13 @@ texture = ExtResource("6_1yhri")
 
 [node name="chest" parent="." unique_id=972958003 instance=ExtResource("6_esics")]
 position = Vector2(-61, -23)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1690153873]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1750854344]
+z_index = 1
+position = Vector2(3, -9)
+shape = SubResource("RectangleShape2D_a6vb0")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

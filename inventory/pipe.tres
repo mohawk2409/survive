@@ -9,4 +9,5 @@ script = ExtResource("1_kdshj")
 damage = 2
 name = "pipe"
 texture = ExtResource("2_7yvsc")
+pickup_scene = "uid://bf30245ybc4js"
 metadata/_custom_type_script = "uid://c28dd7213dpph"

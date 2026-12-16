@@ -3,8 +3,9 @@ class_name BowWeapon extends Weapon
 const ARROW_PROJECTILE = preload("res://scenes/arrow_projectile.tscn")
 const BULLET_PROJECTILE = preload("res://scenes/bullet_projectile.tscn")
 
-@export var item: InvItem
+#@export var item: InvItem
 var projectile = null
+
 func attack(player: CharacterBody2D, item: InvItem, amount: int) -> void:
 	var inv: Inv = player.inv
 	if item.name == "bullet":

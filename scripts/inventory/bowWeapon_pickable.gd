@@ -18,5 +18,3 @@ func _on_interactable_area_body_entered(body: Node2D) -> void:
 	GameState.mark_removed(self)
 	queue_free()
 	
-func attack(player: CharacterBody2D) -> void:
-	print("I attack ", name)

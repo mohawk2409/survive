@@ -752,7 +752,7 @@ size = Vector2(10, 31)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsxpc"]
 size = Vector2(27, 35)
 
-[node name="Player" type="CharacterBody2D" unique_id=438201605]
+[node name="Player" type="CharacterBody2D" unique_id=438201605 groups=["Persist"]]
 z_index = 5
 collision_layer = 2
 script = ExtResource("1_g2els")

@@ -7,4 +7,5 @@
 script = ExtResource("1_3eiov")
 name = "antenna"
 texture = ExtResource("2_mfqkm")
+pickup_scene = "uid://pg62safc2x3f"
 metadata/_custom_type_script = "uid://bvfexcx5v7txe"

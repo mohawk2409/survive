@@ -17,7 +17,7 @@ func _ready():
 	hearts_container.updateHearts(player.health)
 	damage_container.set_damage()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	hearts_container.updateHearts(player.health)
 
 func handle_coins(value):

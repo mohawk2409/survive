@@ -10,13 +10,13 @@ const BULLET = preload("uid://br8ginhq2ev8d")
 const LIFE_POTION = preload("uid://dw0r06xno11gv")
 var weapon = null
 @onready var timer: Timer = $Timer
-@onready var colorRect : ColorRect = $"../ColorRect"
+#@onready var colorRect : ColorRect = $"../ColorRect"
 var speed = 300 #200.0 
 var upgradeSpeed = 1
 var JUMP_VELOCITY = -400.0
 var damage = 1
-var health: int = 3
-var max_health: int = 3
+var health: int = 4
+var max_health: int = 4
 @onready var collision_shape_2d: CollisionShape2D = $Area2D/CollisionShape2D
 
 #Inventory 
@@ -128,7 +128,7 @@ func get_health():
 
 
 func set_damage(value: int):
-	damage += value
+	damage = value
 	print(damage_ui)
 	damage_ui.update_damage(value)
 	print("The new value of damage is ", damage)
@@ -142,12 +142,14 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 func take_damage(value: int):
 	print(health, " here ?")
+	var colorRect = get_node_or_null("../ColorRect")
 	colorRect.damage_taken()
+	print(colorRect)
 	health -= value
-	print(health)
-	if health == 0:
+	if health <= 0:
+		inv_ui.drop_items()
+		print("i'm dead")
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/died_menu.tscn")
-		#get_tree().call_deferred("reload_current_scene")
 		
 
 func upgrade_speed():

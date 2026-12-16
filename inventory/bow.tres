@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://cr0bn43p8iyku"]
 
 [ext_resource type="Script" uid="uid://c28dd7213dpph" path="res://scripts/inventory/weapon.gd" id="1_45136"]
+[ext_resource type="Resource" uid="uid://v3pic8i080ot" path="res://inventory/player_inv.tres" id="1_odc78"]
 [ext_resource type="Texture2D" uid="uid://dqtpye4aa8v2c" path="res://assets/sprites/items/bow_16x16.png" id="2_odc78"]
 
 [resource]
 script = ExtResource("1_45136")
-damage = 2
+damage = 0
 name = "bow"
 texture = ExtResource("2_odc78")
+pickup_scene = "uid://c1janvvxy5fvg"
 metadata/_custom_type_script = "uid://c28dd7213dpph"

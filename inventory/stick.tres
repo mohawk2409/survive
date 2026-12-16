@@ -7,4 +7,5 @@
 script = ExtResource("1_gn447")
 name = "stick"
 texture = ExtResource("2_gn447")
+pickup_scene = "uid://dpt2qp7jmjcsb"
 metadata/_custom_type_script = "uid://bvfexcx5v7txe"

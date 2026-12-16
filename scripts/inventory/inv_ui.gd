@@ -5,6 +5,9 @@ class_name InventoryUI
 @onready var inv_slots: Array = $inv_ui/NinePatchRect/GridContainer.get_children()
 @onready var slots: Array = bottom_slots + inv_slots   # index 0–7 = bar, 8–19 = bag
 @onready var held_item: TextureRect = $HeldItem
+const ARROW = preload("uid://b6b7c3mpysrfp")
+
+var rng = RandomNumberGenerator.new()
 
 var was_weapon: bool = false
 var was_weapon_dmg = 0
@@ -31,7 +34,8 @@ func update_slots():
 		slots[i].update(inv.slots[i])
 
 func _process(_delta):
-	drop_items()
+	if Input.is_action_just_pressed("drop"):
+		drop_item()
 	if Input.is_action_just_pressed("i"):
 		if is_open:
 			close()
@@ -51,8 +55,7 @@ func close():
 func get_slot_index_under_mouse() -> int:
 	var mouse_pos = get_global_mouse_position()
 	for i in slots.size():
-		if slots[i].get_global_rect().has_point(mouse_pos):
-			return i
+		if slots[i].is_visible_in_tree() and slots[i].get_global_rect().has_point(mouse_pos):			return i
 	return -1
 
 
@@ -77,7 +80,7 @@ func slot_gui_input(event: InputEvent, slot: InvUISlot):
 				update_slots()
 				update_damage(player)
 			dragged_index = -1
-
+	
 func use_items_needed(items_needed : Dictionary):
 	for item in items_needed:
 		inv.remove_item(item, items_needed[item])
@@ -89,7 +92,8 @@ func update_damage(player):
 		was_weapon = false
 	if player.inv.slots[0].item is Weapon or player.inv.slots[0].item is BowWeapon:
 		#player.damage += player.inv.slots[0].item.damage
-		player.set_damage(player.inv.slots[0].item.damage)
+		if player.inv.find(ARROW):
+			player.set_damage(ARROW.damage)
 		was_weapon_dmg = player.inv.slots[0].item.damage
 		was_weapon = true
 	#player.set_damage()
@@ -110,11 +114,35 @@ func setww(value: bool) -> void:
 	was_weapon = true
 	update_damage(player)
 
+func drop_item():
+	var index: int = get_slot_index_under_mouse()
+	if index == -1:
+		return
+	var item: InvItem = inv.slots[index].item
+	if item == null:
+		return
+	if item.pickup_scene == "":
+		push_warning(item.name + " has no pickup_scene: it can't be dropped")
+		return
+	var dropped: Node2D = load(item.pickup_scene).instantiate()   # a NEW instance
+	get_tree().current_scene.add_child(dropped)                   # in the level, not in the UI
+	var facing := -1 if player.animated_sprite_2d.flip_h else 1
+	dropped.global_position = player.global_position + Vector2(28 * facing, -6)
+	inv.remove_from_slot_index(index, 1)
+
 func drop_items():
-	if Input.is_action_just_pressed("drop"):
-		var index: int = get_slot_index_under_mouse()
-		inv.drop_items(index)
-"""		var slot = slots[index]
-		print(typeof(slot))
-		slot.item_visual.reparent(get_parent().get_parent().get_parent())
-		slot.item_visual.global_position = global_position + Vector2(50,0)"""
+	for slot in inv.slots:
+		for i in range(slot.amount):
+			var item: InvItem = slot.item
+			if item == null:
+				continue
+			if item.pickup_scene == "":
+				push_warning(item.name + " has no pickup_scene: it can't be dropped")
+				continue
+			var dropped: Node2D = load(item.pickup_scene).instantiate()   # a NEW instance
+			get_tree().current_scene.call_deferred("add_child", dropped)      # in the level, not in the UI
+			var facing := -1 if player.animated_sprite_2d.flip_h else 1
+			var my_random_number = rng.randf_range(-28.0, 28.0)
+			dropped.global_position = player.global_position + Vector2(my_random_number * facing, -6)
+			GameState.mark_added(dropped)
+			inv.remove_from_slot(slot,1)

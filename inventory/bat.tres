@@ -65,7 +65,6 @@ animations = [{
 
 [resource]
 script = ExtResource("1_d0nhw")
-damage = 2
 move_range = 100
 name = "Bat"
 sprite_frames = SubResource("SpriteFrames_4ra3w")

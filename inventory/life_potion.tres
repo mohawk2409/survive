@@ -7,4 +7,5 @@
 script = ExtResource("1_hr1gg")
 name = "Healing Potion (1)"
 texture = ExtResource("2_g50na")
+pickup_scene = "uid://ft6bl0fly4a3"
 metadata/_custom_type_script = "uid://bvfexcx5v7txe"
