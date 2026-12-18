@@ -24,7 +24,7 @@ func _ready():
 	inv.update.connect(update_slots)
 	for inv_slot in slots:
 		inv_slot.gui_input.connect(slot_gui_input.bind(inv_slot))	
-		update_slots()
+	update_slots()
 	close()
 	#for inv_slot in slots:
 		#inv_slot.connect(self,"slot_gui_input", [inv_slot])
@@ -32,12 +32,6 @@ func _ready():
 func update_slots():
 	for i in range(min(inv.slots.size(), slots.size())):
 		slots[i].update(inv.slots[i])
-	if player.inv.slots[0].item is Weapon:
-		player.set_damage(player.inv.slots[0].item.damage)
-	elif player.inv.slots[0].item is InvItem:
-		player.set_damage(1)
-	else:
-		player.set_damage(1)
 
 func _process(_delta):
 	#update_damage(player)
@@ -84,8 +78,7 @@ func slot_gui_input(event: InputEvent, slot: InvUISlot):
 				var tmp = inv.slots[dragged_index]
 				inv.slots[dragged_index] = inv.slots[target_index]
 				inv.slots[target_index] = tmp
-				update_slots()
-				update_damage(player)
+				inv.update.emit()
 			dragged_index = -1
 	
 func use_items_needed(items_needed : Dictionary):
@@ -147,5 +140,6 @@ func drop_items():
 			var facing := -1 if player.animated_sprite_2d.flip_h else 1
 			var my_random_number = rng.randf_range(-28.0, 28.0)
 			dropped.global_position = player.global_position + Vector2(my_random_number * facing, -6)
+			#dropped.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_INHERIT
 			GameState.mark_added(dropped)
 			inv.remove_from_slot(slot,1)

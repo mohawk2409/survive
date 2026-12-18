@@ -31,7 +31,7 @@ func _physics_process(delta: float) -> void:
 	var step := SPEED * delta          # distance the bat can fly this frame
 	if player.global_position.distance_to(spawn_point) < bat_range:
 		just_entered = true
-	if global_position.distance_to(spawn_point) > bat_range or just_entered == false: #go back to the spawn point
+	if player.global_position.distance_to(spawn_point) > bat_range or just_entered == false: #go back to the spawn point
 		just_entered = false
 		if global_position.distance_to(spawn_point) <= step:
 			# closer than one step: land exactly on the spot and stop,

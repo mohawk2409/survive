@@ -33,6 +33,8 @@ func _enter_tree():
 func _ready():
 	_enter_tree()
 	animated_sprite_2d.animation_finished.connect(_on_animation_finished)
+	inv.update.connect(update_damage_from_inventory)
+	update_damage_from_inventory.call_deferred()
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -158,6 +160,14 @@ func heal_taken():
 	modulate = Color(0,1,0,0.8)
 	timer.start()
 
+func update_damage_from_inventory() -> void:
+	var item = inv.slots[0].item
+	var new_damage := 1                                # bare hands
+	if item == BOW:
+		new_damage = ARROW.damage if inv.count_item(ARROW) > 0 else item.damage
+	elif item is Weapon:
+		new_damage = item.damage
+	set_damage(new_damage)
 
 func _on_timer_timeout() -> void:
 	modulate = Color(1,1,1,1)
