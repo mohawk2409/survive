@@ -35,7 +35,3 @@ func upgradeHearts_g():
 func load_scene(game, player):
 	print("I'm loading the other scene")
 	load_scene(self,player)
-
-
-func _on_for_changing_body_entered(body: Node2D) -> void:
-	print("i'm entering in another scene")

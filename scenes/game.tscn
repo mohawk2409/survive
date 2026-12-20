@@ -344,11 +344,9 @@ position = Vector2(505, -44)
 
 [node name="Enemy2" parent="Enemies" unique_id=1675231371 instance=ExtResource("6_p57ef")]
 position = Vector2(113, 20)
-enemy = null
 
 [node name="Enemy3" parent="Enemies" unique_id=1051677265 instance=ExtResource("6_p57ef")]
 position = Vector2(657, -43)
-enemy = null
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=431231060]
 

@@ -25,13 +25,7 @@ func _on_resume_button_pressed() -> void:
 	resume()
 
 func _on_save_button_pressed() -> void:
-	#save_game()
-	var player = get_node_or_null("Player")
-	if player:
-		Save.contents_to_save.pos_x = player.position.x
-		Save.contents_to_save.pos_y = player.position.y
-	Save._save()
-		# Now, we can call our save function on each node.
+	GameState.custom_save()
 
 func _on_exit_button_pressed() -> void:
 	get_tree().paused = false

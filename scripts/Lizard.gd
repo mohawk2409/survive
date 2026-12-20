@@ -18,7 +18,6 @@ var ray_cast_down_right = null
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 func _ready():
-	print(enemy.health)
 	health = enemy.health
 	player = get_tree().get_first_node_in_group("player")
 	set_direction(direction[0])
