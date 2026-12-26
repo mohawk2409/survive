@@ -88,6 +88,9 @@ func _physics_process(delta: float) -> void:
 				inv.remove_item(LIFE_POTION,1)
 				health += 1
 				heal_taken()
+	if Input.is_action_just_pressed("die"):
+		inv_ui.drop_items()
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/died_menu.tscn")
 	if not is_attacking:
 		if is_on_floor():
 			if direction == 0 and inv.slots[0].item == KNIFE: # Verify if 

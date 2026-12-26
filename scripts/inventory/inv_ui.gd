@@ -80,7 +80,7 @@ func slot_gui_input(event: InputEvent, slot: InvUISlot):
 				inv.slots[target_index] = tmp
 				inv.update.emit()
 			dragged_index = -1
-	
+
 func use_items_needed(items_needed : Dictionary):
 	for item in items_needed:
 		inv.remove_item(item, items_needed[item])
@@ -105,10 +105,6 @@ func check_items_needed(items_needed : Dictionary):
 func add_item(item: InvItem, amount: int = 1, is_not_stackable = false) -> void:
 	for i in amount:
 		inv.insert(item, is_not_stackable)
-
-func setww(value: bool) -> void:
-	was_weapon = true
-	update_damage(player)
 
 func drop_item():
 	var index: int = get_slot_index_under_mouse()
@@ -139,7 +135,10 @@ func drop_items():
 			get_tree().current_scene.call_deferred("add_child", dropped)      # in the level, not in the UI
 			var facing := -1 if player.animated_sprite_2d.flip_h else 1
 			var my_random_number = rng.randf_range(-28.0, 28.0)
-			dropped.global_position = player.global_position + Vector2(my_random_number * facing, -6)
+			var drop_y : float = -15
+			dropped.global_position = player.global_position + Vector2(my_random_number * facing, -15)
+			if dropped.global_position.distance_to(player.global_position) < 1:
+				pass
 			#dropped.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_INHERIT
 			GameState.mark_added(dropped)
 			inv.remove_from_slot(slot,1)
